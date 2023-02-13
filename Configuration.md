@@ -1,11 +1,56 @@
+DSHOT programming
+-----------------
+
+| Command | Description                       |
+|:-------:|-----------------------------------|
+|    1-5  | Play beacon tone 1-5              |
+|     7   | Set normal motor direction        |
+|     8   | Set reversed motor direction      |
+|     9   | 3D mode off (unidirectional mode) |
+|    10   | 3D mode on (bidirectional mode)   |
+|    12   | Save settings                     |
+|    20   | Turtle mode off                   |
+|    21   | Turtle mode on                    |
+|  22-25  | LED 1-4 on                        |
+|  26-29  | LED 1-4 off                       |
+|    40   | Increase motor timing             |
+|    41   | Decrease motor timing             |
+|    42   | Increase acceleration ramping     |
+|    43   | Decrease acceleration ramping     |
+
+Commands 40-43 are non-standard hence they must be manually repeated at least 6 times. They beep the new value back. For example:
+
+```
+dshotprog 255 40 40 40 40 40 40  # Increase "timing" value by 1
+dshotprog 255 12  # Save settings
+```
+
+
 CLI
 ---
 
-The firmware features a UNIX-style console (no echo, LF as EOL) on the signal wire at 38400 baud 8N1 using a generic USB-TTL adapter. Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one wire for a __two-way__ communication with the ESC:
+The firmware features a UNIX-style console (no echo, LF as EOL) on the signal wire at 38400 baud 8N1 using a USB-TTL adapter. Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one-wire __two-way__ connection with the ESC:
 
 ![](images/onewire.png)
 
-In case of a simplified __one-way__ communication when the ESC is connected to the TX and GND pins, type `play` to make sure the connection is working. You should hear a beep in return. Please note that you will not receive responses to commands in this case obviously.
+In case of __one-way__ connection when the ESC is connected to the TX and GND pins or via Betaflight, type `beep` to enable audio feedback mode. You should hear a beep in return.
+
+![](images/oneway2.jpg)
+
+In Betaflight, use KISS ESC passthrough mode:
+
+1. Open Betaflight Configurator.
+2. Make sure ESCSERIAL resource is assigned to PPM pin (or any other pin with a timer).
+3. Go to _Motors_, set _ESC/Motor protocol_ to _DISABLED_, and click _Save and Reboot_.
+4. After reboot, go to _CLI_ and type one of the following to enter passthrough mode:
+
+		escprog ki 0  # Connect to ESC 1
+		escprog ki 1  # Connect to ESC 2
+		escprog ki 2  # Connect to ESC 3
+		escprog ki 3  # Connect to ESC 4
+
+5. Close Betaflight Configurator.
+6. Use Betaflight serial device (COM port) for __one-way__ connection.
 
 
 Connecting via socat
@@ -14,8 +59,8 @@ Connecting via socat
 Examples depending on socat's flavour:
 
 ```
-$ socat - /dev/ttyUSB0,rawer,b38400
-$ socat - /dev/cu.SLAB_USBtoUART,rawer,ispeed=38400,ospeed=38400
+socat - /dev/ttyUSB0,rawer,b38400
+socat - /dev/cu.SLAB_USBtoUART,rawer,ispeed=38400,ospeed=38400
 ```
 
 
@@ -46,120 +91,206 @@ Print settings.
 
 #### `get <param>`
 
-Print the value of `<param>`.
+Print (and beep if audio feedback mode is enabled) the value of `<param>`.
 
 #### `set <param> <value>`
 
-Set `<param>` to `<value>` and print the resulting (possibly trimmed) value.
+Set `<param>` to `<value>` and print (and beep if audio feedback mode is enabled) the resulting (possibly trimmed) value.
 
-#### `play [<music>] [<volume>]`
+#### `reset`
 
-Play `<music>` (or startup music if omitted) with `<volume>` (or startup music volume if omitted).
+Reset settings to defaults.
 
 #### `save`
 
 Save settings.
 
+#### `play <music> [<volume>]`
+
+Play `<music>` with optional `<volume>`.
+
+#### `throt <value>`
+
+Set the current throttle position as `value` between -2000 (full reverse) and 2000 (full forward). This command is intended for real time testing. Use with caution because this command __actually starts the motor__. If arming is enabled (the default), type `throt 0` to arm the ESC. It is possible to change settings on the fly while the motor is running.
+
+#### `beep`
+
+Enable audio feedback mode. This command also beeps the last value.
+
+
+Examples
+--------
+
+```
+beep
+OK
+get revdir
+revdir: 0
+OK
+set revdir 1
+revdir: 1
+OK
+save
+OK
+play cdefg_g_a2Cag_g
+OK
+play a2D_D3EF#2D_D3C#b2E_E3DC#2a_a3
+OK
+throt 0
+OK
+throt 100
+OK
+throt 0
+OK
+```
+
 
 Settings
 --------
 
-#### `arm = 1`
+#### `arm: 1`
 
-Enable arming (wait for zero throttle on startup):
+Enable arming (wait for 250ms zero throttle on startup):
 - `0`: off
 - `1`: on
 
-#### `damp = 1`
+#### `damp: 1`
 
-Enable damped mode (regenerative braking):
+Enable damped mode (active freewheeling):
 - `0`: off
 - `1`: on
 
-#### `reverse = 0`
+#### `revdir: 0`
 
-Reverse motor direction:
+Reversed motor direction:
 - `0`: off
 - `1`: on
 
-#### `timing = 4`
+#### `timing: 4`
 
-Motor timing (3.75*X degrees) [0..7].
+Motor timing (3.75*X degrees) [1..7]. The default value is the middle ground in most cases. Should you experience desyncs on a full throttle punch, try increasing this value a notch.
 
-#### `freq_min = 24`
+#### `freq_min: 24`
 
-Minimum PWM frequency (kHz) [16..96].
+Minimum PWM frequency (kHz) [16..48].
 
-#### `freq_max = 48`
+#### `freq_max: 48`
 
-Maximum PWM frequency (kHz) [16..96].
+Maximum PWM frequency (kHz) [16..96]. Smooth transition from minimum to maximum PWM frequency happens across 30000-60000 ERPM range.
 
-#### `duty_min = 0`
+#### `duty_min: 0`
 
 Minimum duty cycle (%) [0..100].
 
-#### `duty_max = 100`
+#### `duty_max: 100`
 
 Maximum duty cycle (%) [0..100].
 
-#### `duty_lim = 6`
+#### `duty_spup: 15`
 
-Acceleration/deceleration speed limit (0.5*X %/ms) [1..200]. Higher values bring more agility to fast throttle changes, yet might increase the chance of sync loss.
+Maximum power during spin-up (%) [0..100]. Higher values give more power to the motor until the first sync'ed revolution, yet might increase the risk of burning things out should the motor get jammed.
 
-#### `duty_drag = 0`
+#### `duty_ramp: 10`
+
+Acceleration ramping (0.5*X %/ms) [1..10]. This parameter controls power increase during acceleration. Lowering this value is another way to eliminate desyncs on a full throttle punch.
+
+#### `duty_drag: 0`
 
 Drag brake amount when the motor is stopped (%) [0..100]. This value is also a starting brake amount in proportional brake mode.
 
-#### `throt_mode = 0`
+#### `throt_mode: 0`
 
 Throttle mode:
 - `0`: forward
 - `1`: forward/reverse
 - `2`: forward/brake/reverse (proportional brake mode)
 
-#### `throt_cal = 1` (servo PWM only)
+#### `throt_cal: 1`
 
-Automatic throttle calibration using pulse period as a reference:
+Automatic throttle calibration for standard servo PWM frequencies, e.g. 50Hz, 100Hz, 125Hz, 200Hz, 250Hz, 333Hz:
 - `0`: off
 - `1`: on
 
-#### `throt_min = 1000` (servo PWM only)
+This mode works by aligning the internal clock with servo PWM period that is a multiple of 1000µs, i.e. for PWM frequency F=1000/n where n=3..20. It must be disabled should a non-standard servo PWM signal be used.
 
-Minimum throttle (µs).
+#### `throt_min: 1000`
 
-#### `throt_mid = 1500` (servo PWM only)
+Minimum throttle in servo PWM mode (µs).
 
-Middle throttle (µs).
+#### `throt_mid: 1500`
 
-#### `throt_max = 2000` (servo PWM only)
+Middle throttle in servo PWM mode (µs).
 
-Maximum throttle (µs).
+#### `throt_max: 2000`
 
-#### `serial_mode = 0` (PA2 input only)
+Maximum throttle in servo PWM mode (µs).
 
-Serial input mode:
-- `0`: off
-- `1`: on (*)
+#### `input_mode: 0`
+
+Input mode:
+- `0`: servo PWM, DSHOT
+- `1`: analog
+- `2`: serial (+)
+- `3`: iBUS
+- `4`: SBUS (*)
+
+Mode 1 is available on ESCs with PA2/PA6 input pin. Mode 2-4 is available on ESCs with PA2 input pin.
+
+(+) 16-bit value (first low byte, then high byte) is received at 115200 baud 8N1 following by at least one idle character, lower 12 bits are the throttle value from -2000 (full reverse) to 2000 (full forward), higher 4 bits are the CRC (XOR'ed nibbles).
+
+(*) Uninverted on AT32F421 MCU.
+
+#### `input_chid: 0`
+
+iBUS/SBUS channel ID [0 - off, 1..14 - iBUS, 1..16 - SBUS].
+
+#### `telem_mode: 0`
+
+Telemetry mode:
+- `0`: KISS
+- `1`: KISS auto (+)
 - `2`: iBUS
-- `3`: S.BUS
+- `3`: S.Port (*)
 
-(*) Throttle value is transmitted at 115200 baud 8N1 as two bytes - first low byte, then high byte. Lower 12 bits of the 16-bit value are the throttle value from -2000 (full reverse) to 2000 (full forward), higher 4 bits are the CRC (XOR'ed nibbles).
+(+) Telemetry data is sent every 32ms.
 
-#### `serial_chid = 0` (PA2 input only)
+(*) Uninverted on AT32F421 MCU.
 
-iBUS/S.BUS channel ID.
+#### `telem_phid: 0`
 
-#### `music1`, `music2`, `music3`
+S.Port physical ID [0 - off, 1..28].
 
-Music #1 (startup), #2, and #3.
+#### `telem_poles: 14`
 
-#### `volume1`, `volume2`, `volume3`
+Number of motor poles for RPM telemetry [2..100].
 
-Music volume #1 (startup), #2, and #3.
+#### `prot_temp: 0`
 
-#### `last_error`
+Temperature threshold (˚C) [0 - off, 60..140]. If enabled, maximum power is reduced when the ESC becomes hotter than this temperature. The lowest maximum power is 25% at 15˚C above the theshold.
 
-Last error code.
+#### `prot_volt: 0`
+
+Low voltage cutoff per battery cell (V/10) [0 - off, 28..38].
+
+#### `prot_cells: 0`
+
+Number of battery cells [0 - auto, 1..12].
+
+#### `prot_curr: 0`
+
+Maximum current (A) [0..255].
+
+#### `music`
+
+Startup music.
+
+#### `volume: 25`
+
+Sound volume (%) [0..100].
+
+#### `beacon: 50`
+
+Beacon volume (%) [0..100].
 
 
 Music format
@@ -171,10 +302,3 @@ A sequence of characters is translated into music in the following way:
 - `CDEFGAB` are high notes;
 - `#` (pound) after a note makes it a sharp note;
 - `12345678` after a note or pause is a duration: 1 - 1/16 (default), 2 - 1/8, 3 - 3/16, 4 - 1/4, etc.
-
-Examples:
-
-```
-play cdefg_g_a2Cag_g
-play a2D_D3EF#2D_D3C#b2E_E3DC#2a_a3
-```

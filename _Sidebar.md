@@ -8,3 +8,5 @@ Contents
 * [Targets](Targets)
 * [Installation](Installation)
 * [Configuration](Configuration)
+* [Tips and tricks](TipsAndTricks)
+* [Acknowledgments](Acknowledgments)

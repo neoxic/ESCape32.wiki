@@ -1,68 +1,105 @@
 <table>
-<tr><th rowspan="2">MCU</th><th colspan="2">Target name</th><th rowspan="2">Compatible ESCs</th></tr>
-<tr><th>Bootloader</th><th>Firmware</th></tr>
-<tr><td rowspan="4" valign="top">STM32F051</td><td rowspan="2" valign="top">BOOT_F0_PA2</td>
-	<td valign="top">F051_PA2_A</td>
+<tr><th rowspan="2">MCU</th>
+	<th rowspan="2">Input<br>pin</th>
+	<th colspan="2">Target name</th>
+	<th rowspan="2">Compatible ESCs</th>
+</tr>
+<tr><th>Bootloader</th>
+	<th>Firmware</th>
+</tr>
+<tr><td rowspan="6" valign="top">STM32F051</td>
+	<td rowspan="3" valign="top">PA2</td>
+	<td rowspan="3" valign="top">BOOT1_PA2</td>
+	<td valign="top">EMAX1</td>
 	<td>
 		EMAX Formula 45A<br>
 		Foxeer Reaper Mini 45A/60A<br>
-		HGLRC T-Rex 35A<br>
-		HGLRC T-Rex 60A<br>
 	</td>
 </tr>
-<tr>
-	<td valign="top">F051_PA2_B</td>
+<tr><td valign="top">HGLRC1</td>
 	<td>
-		RacerStar Tatoo 8A<br>
+		HGLRC T-Rex 35A<br>
+		HGLRC Zeus 60A<br>
+	</td>
+</tr>
+<tr><td valign="top">TMOTOR1</td>
+	<td>
+		Racerstar Tattoo 8A<br>
 		T-Motor 45A<br>
 	</td>
 </tr>
-<tr><td rowspan="2" valign="top">BOOT_F0_PB4</td>
-	<td valign="top">F051_PB4_A</td>
-	<td>
-		Aikon AK32 35A<br>
-		iFlight SucceX-E Mini 35A<br>
-		iFlight SucceX 55A<br>
-		NeutronRC<br>
-		SkyStars KM-55A<br>
-		T-Motor 55A<br>
-	</td>
-</tr>
-<tr>
-	<td valign="top">F051_PB4_B</td>
+<tr><td rowspan="3" valign="top">PB4</td>
+	<td rowspan="3" valign="top">BOOT1_PB4</td>
+	<td valign="top">HAKRC1</td>
 	<td>
 		HAKRC 35A<br>
 	</td>
 </tr>
-<tr><td rowspan="4" valign="top">STM32G071</td><td rowspan="2" valign="top">BOOT_G0_PA6</td>
-	<td valign="top">G071_PA6_A</td>
+<tr><td valign="top">IFLIGHT1</td>
+	<td>
+		iFlight SucceX 55A<br>
+	</td>
+</tr>
+<tr><td valign="top">TMOTOR2</td>
+	<td>
+		Aikon AK32 35A<br>
+		NeutronRC<br>
+		Skystars KM-55A<br>
+		T-Motor 55A<br>
+	</td>
+</tr>
+<tr><td rowspan="5" valign="top">STM32G071</td>
+	<td rowspan="3" valign="top">PA6</td>
+	<td rowspan="3" valign="top">BOOT2_PA6</td>
+	<td valign="top">AIKON1</td>
 	<td>
 		Aikon AK32Pro 50A<br>
+	</td>
+</tr>
+<tr><td valign="top">IFLIGHT2</td>
+	<td>
 		iFlight BLITZ E55 Single 55A<br>
 	</td>
 </tr>
-<tr>
-	<td valign="top">G071_PA6_B</td>
+<tr><td valign="top">TMOTOR3</td>
 	<td>
 		T-Motor G071<br>
 	</td>
 </tr>
-<tr><td rowspan="2" valign="top">BOOT_G0_PB4</td>
-	<td valign="top">G071_PB4_A</td>
-	<td>
-		NeutronRC G071<br>
-	</td>
-</tr>
-<tr>
-	<td valign="top">G071_PB4_B</td>
+<tr><td rowspan="2" valign="top">PB4</td>
+	<td rowspan="2" valign="top">BOOT2_PB4</td>
+	<td valign="top">IFLIGHT3</td>
 	<td>
 		iFlight BLITZ E55 4-in-1 55A<br>
 	</td>
 </tr>
-<tr><td rowspan="1" valign="top">STSPIN32F0</td><td rowspan="1" valign="top">BOOT_F0_PA6</td>
-	<td valign="top">SPIN</td>
-	<td>STEVAL_SPIN32 (sensored control)</td>
+<tr><td valign="top">NEUTRONRC1</td>
+	<td>
+		NeutronRC G071<br>
+	</td>
+</tr>
+<tr><td rowspan="2" valign="top">AT32F421</td>
+	<td rowspan="2" valign="top">PA2</td>
+	<td rowspan="2" valign="top">BOOT3_PA2</td>
+	<td valign="top">AIRBOT1</td>
+	<td>
+		Airbot Wraith32 V2.2 35A<br>
+		Holybro Tekko32 F4 45A<br>
+	</td>
+</tr>
+<tr><td valign="top">HAKRC2</td>
+	<td>
+		HAKRC 35A (converted to PA2)
+	</td>
+</tr>
+<tr><td rowspan="1" valign="top">GD32E230</td>
+	<td rowspan="1" valign="top">PA2</td>
+	<td rowspan="1" valign="top">BOOT1_PA2</td>
+	<td valign="top">SKYSTARS1</td>
+	<td>
+		Skystars Talon32 40A (converted to PA2)
+	</td>
 </tr>
 </table>
 
-Please note that if you don't see your ESC in the chart, it doesn't mean it's not supported. Determine the MCU and (optionally) input pin, and go from there trying all the available variants. Please open an issue or get in touch in case your ESC is compatible or if it may require a new target.
+Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your ESC in the chart, please get in touch with me via Telegram (https://t.me/escape32help), and we will narrow it down for you. Please also contact me to check if new hardware layout and/or specific parameters, e.g. more/less conservative dead time, should be supported.
