@@ -3,6 +3,10 @@ Firmware update
 
 * Download the [ESCape32 firmware update utility](https://github.com/neoxic/ESCape32-Update/releases).
 * Connect to the ESC as described in [Installation: Step 5](Installation#step-5).
+* Power-off the ESC.
+* Run the update utility (it will start probing or counting depending on selected connection type).
+* Power-on the ESC immediately.
+* Wait until the operation is complete.
 
 Examples:
 

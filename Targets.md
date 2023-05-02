@@ -1,3 +1,5 @@
+Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your ESC in the chart, please get in touch with me, and we will find your target. Please also contact me to check if new hardware layout and/or specific parameters, e.g. more/less conservative dead time, should be supported.
+
 <table>
 <tr><th rowspan="2">MCU</th>
 	<th rowspan="2">Input<br>pin</th>
@@ -7,13 +9,18 @@
 <tr><th>Bootloader</th>
 	<th>Firmware</th>
 </tr>
-<tr><td rowspan="6" valign="top">STM32F051</td>
-	<td rowspan="3" valign="top">PA2</td>
-	<td rowspan="3" valign="top">BOOT1_PA2</td>
+<tr><td rowspan="7" valign="top">STM32F051</td>
+	<td rowspan="4" valign="top">PA2</td>
+	<td rowspan="4" valign="top">BOOT1_PA2</td>
 	<td valign="top">EMAX1</td>
 	<td>
 		EMAX Formula 45A<br>
 		Foxeer Reaper Mini 45A/60A<br>
+	</td>
+</tr>
+<tr><td valign="top">FLYCOLOR1</td>
+	<td>
+		Flycolor Francy 30A<br>
 	</td>
 </tr>
 <tr><td valign="top">HGLRC1</td>
@@ -48,8 +55,15 @@
 		T-Motor 55A<br>
 	</td>
 </tr>
-<tr><td rowspan="5" valign="top">STM32G071</td>
-	<td rowspan="3" valign="top">PA6</td>
+<tr><td rowspan="6" valign="top">STM32G071</td>
+	<td rowspan="1" valign="top">PA2</td>
+	<td rowspan="1" valign="top">BOOT2_PA2</td>
+	<td valign="top">ESCAPE1</td>
+	<td>
+		ESCape32 50A<br>
+	</td>
+</tr>
+<tr><td rowspan="3" valign="top">PA6</td>
 	<td rowspan="3" valign="top">BOOT2_PA6</td>
 	<td valign="top">AIKON1</td>
 	<td>
@@ -101,5 +115,3 @@
 	</td>
 </tr>
 </table>
-
-Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your ESC in the chart, please get in touch with me via Telegram (https://t.me/escape32help), and we will narrow it down for you. Please also contact me to check if new hardware layout and/or specific parameters, e.g. more/less conservative dead time, should be supported.

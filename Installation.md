@@ -6,13 +6,13 @@ General steps
 * Flash the firmware with the [ESCape32 firmware update utility](https://github.com/neoxic/ESCape32-Update/releases) using a USB-TTL adapter or Betaflight passthrough.
 * See [Configuration](Configuration) on how to change configuration settings.
 
-__HINT:__ For AM32 ESCs, it is possible to install the bootloader via regular firmware update. See [Tips and tricks](TipsAndTricks) for details.
+___HINT:___ For AM32 ESCs, it is possible to install the bootloader via regular firmware update. See [Tips and tricks](TipsAndTricks) for details.
 
 
 Step-by-step tutorial
 ---------------------
 
-The following tutorial describes installation procedure for STM32 MCUs using an ST-LINK programmer on Windows. A PowerWriter PWLINK2 programmer is a good alternative choice for a wide variety of MCUs including STM32, AT32, and GD32. Installation using another programmer (or via DFU mode) and/or operating system is similar although will require corresponding software tools.
+The following tutorial describes installation procedure for STM32 MCUs using an ST-LINK programmer on Windows. The PowerWriter PWLINK2 programmer is a good alternative choice for a wide variety of MCUs including STM32, AT32, and GD32. Installation using another programmer (or via DFU mode) and/or operating system is similar although will require corresponding software tools.
 
 Tools needed:
 
@@ -51,7 +51,7 @@ Flash the bootloader:
 
 ![](images/step3.jpg)
 
-__HINT:__ At this stage, you can also flash the firmware at address `0x8001000` in order to skip the remaining steps.
+___HINT:___ At this stage, you can also flash the firmware at address `0x8001000` in order to skip the remaining steps.
 
 Don't forget to power cycle the ESC before proceeding to the next step!
 
@@ -69,7 +69,7 @@ For __one-way__ connection, connect the ESC to the TX and GND pins:
 
 ![](images/oneway1.jpg)
 
-In Betaflight, use KISS ESC passthrough mode:
+For connection via Betaflight, use KISS ESC passthrough mode:
 
 1. Open Betaflight Configurator.
 2. Make sure ESCSERIAL resource is assigned to PPM pin (or any other pin with a timer).
@@ -101,7 +101,7 @@ In case of __one-way__ connection, run the firmware update utility with the opti
 escape32-update -d /dev/ttyS8 -f firmware.bin
 ```
 
-In case of Betaflight passthrough, add extra `-f`:
+In case of Betaflight passthrough, add an extra `-f`:
 
 ```
 escape32-update -d /dev/ttyS8 -ff firmware.bin

@@ -29,7 +29,7 @@ dshotprog 255 12  # Save settings
 CLI
 ---
 
-The firmware features a UNIX-style console (no echo, LF as EOL) on the signal wire at 38400 baud 8N1 using a USB-TTL adapter. Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one-wire __two-way__ connection with the ESC:
+The firmware features a UNIX-style console (no echo, LF as EOL) on the signal line at 38400 baud 8N1 using a USB-TTL adapter. Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one-wire __two-way__ connection with the ESC:
 
 ![](images/onewire.png)
 
@@ -37,7 +37,7 @@ In case of __one-way__ connection when the ESC is connected to the TX and GND pi
 
 ![](images/oneway2.jpg)
 
-In Betaflight, use KISS ESC passthrough mode:
+For connection via Betaflight, use KISS ESC passthrough mode:
 
 1. Open Betaflight Configurator.
 2. Make sure ESCSERIAL resource is assigned to PPM pin (or any other pin with a timer).
@@ -99,7 +99,7 @@ Set `<param>` to `<value>` and print (and beep if audio feedback mode is enabled
 
 #### `reset`
 
-Reset settings to defaults.
+Reset settings to defaults. Type `save` to save the changes.
 
 #### `save`
 
@@ -111,7 +111,7 @@ Play `<music>` with optional `<volume>`.
 
 #### `throt <value>`
 
-Set the current throttle position as `value` between -2000 (full reverse) and 2000 (full forward). This command is intended for real time testing. Use with caution because this command __actually starts the motor__. If arming is enabled (the default), type `throt 0` to arm the ESC. It is possible to change settings on the fly while the motor is running.
+Set the current throttle position as `value` between -2000 (full reverse) and 2000 (full forward). This command is intended for real time testing. ___Use with caution because this command actually starts the motor.___ If arming is enabled (the default), type `throt 0` to arm the ESC. It is possible to change settings on the fly while the motor is running.
 
 #### `beep`
 
@@ -122,6 +122,14 @@ Examples
 --------
 
 ```
+info
+ESCape32 rev3 [ESCAPE1]
+Temp: 25C
+Volt: 11.60V
+Curr: 0.00A
+Csum: 0mAh
+ERPM: 0
+OK
 beep
 OK
 get revdir
@@ -168,7 +176,15 @@ Reversed motor direction:
 
 #### `timing: 4`
 
-Motor timing (3.75*X degrees) [1..7]. The default value is the middle ground in most cases. Should you experience desyncs on a full throttle punch, try increasing this value a notch.
+Motor timing (3.75*X degrees) [1..7]. The default value is the middle ground in most cases. Should the motor stutter on a full throttle punch, try increasing this value a notch. See also `duty_ramp`.
+
+#### `sine_range: 0`
+
+Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode. Additionally, increasing `duty_min` a notch can help smooth out transition between sine startup and normal drive.
+
+#### `sine_power: 8`
+
+Sine startup power (%) [1..15]. ___Use with caution because higher values may lead to motor overheating.___
 
 #### `freq_min: 24`
 
@@ -178,21 +194,21 @@ Minimum PWM frequency (kHz) [16..48].
 
 Maximum PWM frequency (kHz) [16..96]. Smooth transition from minimum to maximum PWM frequency happens across 30000-60000 ERPM range.
 
-#### `duty_min: 0`
+#### `duty_min: 1`
 
-Minimum duty cycle (%) [0..100].
+Minimum duty cycle (%) [1..100].
 
 #### `duty_max: 100`
 
-Maximum duty cycle (%) [0..100].
+Maximum duty cycle (%) [1..100].
 
 #### `duty_spup: 15`
 
-Maximum power during spin-up (%) [0..100]. Higher values give more power to the motor until the first sync'ed revolution, yet might increase the risk of burning things out should the motor get jammed.
+Maximum power during spin-up (%) [1..100]. Higher values give more power to the motor until the first sync'ed revolution, yet may increase the risk of overheating should the motor get jammed during a full throttle punch. ___Do not exceed the default value unless you know what you are doing.___
 
 #### `duty_ramp: 10`
 
-Acceleration ramping (0.5*X %/ms) [1..10]. This parameter controls power increase during acceleration. Lowering this value is another way to eliminate desyncs on a full throttle punch.
+Acceleration ramping (0.5*X %/ms) [0 - off, 1..10]. This parameter controls power increase during acceleration. Decreasing this value is another way to eliminate desyncs on a full throttle punch. See also `timing`.
 
 #### `duty_drag: 0`
 
@@ -236,7 +252,7 @@ Input mode:
 
 Mode 1 is available on ESCs with PA2/PA6 input pin. Mode 2-4 is available on ESCs with PA2 input pin.
 
-(+) 16-bit value (first low byte, then high byte) is received at 115200 baud 8N1 following by at least one idle character, lower 12 bits are the throttle value from -2000 (full reverse) to 2000 (full forward), higher 4 bits are the CRC (XOR'ed nibbles).
+(+) 16-bit value (first low byte, then high byte) is received at 115200 baud 8N1 following by at least one idle character, lower 12 bits are throttle value from -2000 (full reverse) to 2000 (full forward), higher 4 bits are CRC (XOR'ed nibbles), update rate is 40Hz or higher.
 
 (*) Uninverted on AT32F421 MCU.
 
@@ -282,7 +298,14 @@ Maximum current (A) [0..255].
 
 #### `music`
 
-Startup music.
+Startup music. A sequence of characters is translated into music in the following way:
+- `_` (underscore) is a pause;
+- `cdefgab` are low notes;
+- `CDEFGAB` are high notes;
+- `#` (pound) after a note makes it a sharp note;
+- `12345678` after a note or pause is a duration: 1 - 1/16 (default), 2 - 1/8, 3 - 3/16, 4 - 1/4, etc.
+
+See [Examples](#examples) above.
 
 #### `volume: 25`
 
@@ -291,14 +314,3 @@ Sound volume (%) [0..100].
 #### `beacon: 50`
 
 Beacon volume (%) [0..100].
-
-
-Music format
-------------
-
-A sequence of characters is translated into music in the following way:
-- `_` (underscore) is a pause;
-- `cdefgab` are low notes;
-- `CDEFGAB` are high notes;
-- `#` (pound) after a note makes it a sharp note;
-- `12345678` after a note or pause is a duration: 1 - 1/16 (default), 2 - 1/8, 3 - 3/16, 4 - 1/4, etc.
