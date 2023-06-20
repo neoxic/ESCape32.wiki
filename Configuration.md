@@ -1,3 +1,5 @@
+_This page corresponds to the latest firmware revision. Previous versions of this page can be found [here](Configuration/_history)._
+
 DSHOT programming
 -----------------
 
@@ -17,17 +19,19 @@ DSHOT programming
 |    41   | Decrease motor timing             |
 |    42   | Increase acceleration ramping     |
 |    43   | Decrease acceleration ramping     |
+|    47   | Reset settings to defaults        |
 
-Commands 40-43 are non-standard hence they must be manually repeated at least 6 times. They beep the new value back. For example:
+Commands 40-47 are non-standard hence they must be manually repeated at least 6 times. They beep the new value back. For example:
 
 ```
 dshotprog 255 40 40 40 40 40 40  # Increase "timing" value by 1
+dshotprog 255 41 41 41 41 41 41  # Decrease "timing" value by 1
 dshotprog 255 12  # Save settings
 ```
 
 
-CLI
----
+CLI (command line interface)
+----------------------------
 
 The firmware features a UNIX-style console (no echo, LF as EOL) on the signal line at 38400 baud 8N1 using a USB-TTL adapter. Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one-wire __two-way__ connection with the ESC:
 
@@ -50,7 +54,27 @@ For connection via Betaflight, use KISS ESC passthrough mode:
 		escprog ki 3  # Connect to ESC 4
 
 5. Close Betaflight Configurator.
-6. Use Betaflight serial device (COM port) for __one-way__ connection.
+6. Use Betaflight's serial device (COM port) for __one-way__ connection.
+
+
+Connecting via ESCape32 CLI Utility
+-----------------------------------
+
+Download the latest release [here](https://github.com/neoxic/ESCape32-Tools/releases) and run:
+
+```
+escape32-cli -d /dev/mySerialDevice
+```
+
+On Windows, COM port must be specified as `/dev/ttySx`, i.e. COM1 → `/dev/ttyS0`, COM2 → `/dev/ttyS1`, etc.
+
+On UNIX, the list of serial devices can be retrieved by running:
+
+```
+ls /dev/tty*  # Linux
+ls /dev/cu.*  # macOS
+ls /dev/cua*  # BSD
+```
 
 
 Connecting via socat
@@ -60,18 +84,8 @@ Examples depending on socat's flavour:
 
 ```
 socat - /dev/ttyUSB0,rawer,b38400
-socat - /dev/cu.SLAB_USBtoUART,rawer,ispeed=38400,ospeed=38400
+socat - /dev/cu.usbserial-0001,rawer,ispeed=38400,ospeed=38400
 ```
-
-
-Connecting via PuTTY
---------------------
-
-Since standard PuTTY uses CR as EOL for serial connections, download [modified PuTTY](https://www.grzegorz.net/pliki/putty-crlf.zip).
-
-Open a serial connection, turn on echo, and enable CR/LF:
-
-![](images/putty.jpg)
 
 
 Commands
@@ -97,59 +111,40 @@ Print (and beep if audio feedback mode is enabled) the value of `<param>`.
 
 Set `<param>` to `<value>` and print (and beep if audio feedback mode is enabled) the resulting (possibly trimmed) value.
 
-#### `reset`
-
-Reset settings to defaults. Type `save` to save the changes.
-
 #### `save`
 
-Save settings.
+Save settings. For example, the following commands reverse motor direction and save the changes:
+
+```
+set revdir 1
+save
+```
+
+#### `reset`
+
+Reset settings to defaults.
 
 #### `play <music> [<volume>]`
 
-Play `<music>` with optional `<volume>`.
+Play `<music>` with optional `<volume>`. See also [`music`](#music) for music format. Examples:
+
+```
+play cdefg_g_a2Cag_g
+play a2D_D3EF#2D_D3C#b2E_E3DC#2a_a3
+```
 
 #### `throt <value>`
 
-Set the current throttle position as `value` between -2000 (full reverse) and 2000 (full forward). This command is intended for real time testing. ___Use with caution because this command actually starts the motor.___ If arming is enabled (the default), type `throt 0` to arm the ESC. It is possible to change settings on the fly while the motor is running.
+Set the current throttle position as `value` between -2000 (full reverse) and 2000 (full forward). This command is intended for real time testing. ___Use caution because this command actually starts the motor.___ If arming is enabled (the default), type `throt 0` to arm the ESC. It is possible to change settings on the fly while the motor is running.
 
 #### `beep`
 
-Enable audio feedback mode. This command also beeps the last value.
-
-
-Examples
---------
+Enable audio feedback mode. This command also beeps the last value. In the following example, the last two commands beep the current timing value:
 
 ```
-info
-ESCape32 rev3 [ESCAPE1]
-Temp: 25C
-Volt: 11.60V
-Curr: 0.00A
-Csum: 0mAh
-ERPM: 0
-OK
 beep
-OK
-get revdir
-revdir: 0
-OK
-set revdir 1
-revdir: 1
-OK
-save
-OK
-play cdefg_g_a2Cag_g
-OK
-play a2D_D3EF#2D_D3C#b2E_E3DC#2a_a3
-OK
-throt 0
-OK
-throt 100
-OK
-throt 0
-OK
+get timing
+beep
 ```
 
 
@@ -164,7 +159,7 @@ Enable arming (wait for 250ms zero throttle on startup):
 
 #### `damp: 1`
 
-Enable damped mode (active freewheeling):
+Enable damped mode (complementary PWM, active freewheeling):
 - `0`: off
 - `1`: on
 
@@ -176,15 +171,15 @@ Reversed motor direction:
 
 #### `timing: 4`
 
-Motor timing (3.75*X degrees) [1..7]. The default value is the middle ground in most cases. Should the motor stutter on a full throttle punch, try increasing this value a notch. See also `duty_ramp`.
+Motor timing (3.75*X degrees) [1..7].
 
 #### `sine_range: 0`
 
-Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode. Additionally, increasing `duty_min` a notch can help smooth out transition between sine startup and normal drive.
+Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode. Additionally, increasing `duty_min` a notch can help smooth out transition between sine startup and normal drive. Damped mode must be enabled (the default) before sine startup mode can be activated.
 
 #### `sine_power: 8`
 
-Sine startup power (%) [1..15]. ___Use with caution because higher values may lead to motor overheating.___
+Sine startup power (%) [1..15]. ___Use caution because higher values may lead to motor overheating.___
 
 #### `freq_min: 24`
 
@@ -202,13 +197,13 @@ Minimum duty cycle (%) [1..100].
 
 Maximum duty cycle (%) [1..100].
 
-#### `duty_spup: 15`
+#### `duty_spup: 10`
 
-Maximum power during spin-up (%) [1..100]. Higher values give more power to the motor until the first sync'ed revolution, yet may increase the risk of overheating should the motor get jammed during a full throttle punch. ___Do not exceed the default value unless you know what you are doing.___
+Maximum power during spin-up (%) [1..25]. Higher values give more power to the motor until the first sync'ed revolution, yet may increase the risk of overheating should the motor get jammed during a full throttle punch. ___Do not exceed the default value unless you know what you are doing.___
 
-#### `duty_ramp: 10`
+#### `duty_ramp: 25`
 
-Acceleration ramping (0.5*X %/ms) [0 - off, 1..10]. This parameter controls power increase during acceleration. Decreasing this value is another way to eliminate desyncs on a full throttle punch. See also `timing`.
+Acceleration ramping (0.1*X %/ms) [1..100]. This value controls power increase during acceleration. Should the motor stutter on a full throttle punch, try decreasing it. Alternatively, you can try increasing `timing` albeit at the cost of efficiency and torque.
 
 #### `duty_drag: 0`
 
@@ -227,7 +222,7 @@ Automatic throttle calibration for standard servo PWM frequencies, e.g. 50Hz, 10
 - `0`: off
 - `1`: on
 
-This mode works by aligning the internal clock with servo PWM period that is a multiple of 1000µs, i.e. for PWM frequency F=1000/n where n=3..20. It must be disabled should a non-standard servo PWM signal be used.
+This mode works by aligning the internal clock with servo PWM period that is a multiple of 1000µs, i.e. for servo PWM frequency F=1000/n where n=3..20. It must be disabled should a non-standard servo PWM signal be used.
 
 #### `throt_min: 1000`
 
@@ -250,7 +245,7 @@ Input mode:
 - `3`: iBUS
 - `4`: SBUS (*)
 
-Mode 1 is available on ESCs with PA2/PA6 input pin. Mode 2-4 is available on ESCs with PA2 input pin.
+Mode 1 is available on ESCs with PA2/PA6 input pin. Modes 2-4 are available on ESCs with PA2 input pin.
 
 (+) 16-bit value (first low byte, then high byte) is received at 115200 baud 8N1 following by at least one idle character, lower 12 bits are throttle value from -2000 (full reverse) to 2000 (full forward), higher 4 bits are CRC (XOR'ed nibbles), update rate is 40Hz or higher.
 
@@ -290,7 +285,7 @@ Low voltage cutoff per battery cell (V/10) [0 - off, 28..38].
 
 #### `prot_cells: 0`
 
-Number of battery cells [0 - auto, 1..12].
+Number of battery cells [0 - auto, 1..16].
 
 #### `prot_curr: 0`
 
@@ -304,8 +299,6 @@ Startup music. A sequence of characters is translated into music in the followin
 - `CDEFGAB` are high notes;
 - `#` (pound) after a note makes it a sharp note;
 - `12345678` after a note or pause is a duration: 1 - 1/16 (default), 2 - 1/8, 3 - 3/16, 4 - 1/4, etc.
-
-See [Examples](#examples) above.
 
 #### `volume: 25`
 

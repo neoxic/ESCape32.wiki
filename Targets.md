@@ -9,10 +9,15 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><th>Bootloader</th>
 	<th>Firmware</th>
 </tr>
-<tr><td rowspan="7" valign="top">STM32F051</td>
-	<td rowspan="4" valign="top">PA2</td>
-	<td rowspan="4" valign="top">BOOT1_PA2</td>
-	<td valign="top">EMAX1</td>
+<tr><td rowspan="8" valign="top">STM32F051</td>
+	<td rowspan="5" valign="top">PA2</td>
+	<td rowspan="5" valign="top">BOOT1_PA2</td>
+	<td valign="top">AIRBOT2</td>
+	<td>
+		Airbot Wraith32 Mini 25A<br>
+	</td>
+</tr>
+<tr><td valign="top">EMAX1</td>
 	<td>
 		EMAX Formula 45A<br>
 		Foxeer Reaper Mini 45A/60A<br>

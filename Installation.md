@@ -3,16 +3,16 @@ General steps
 
 * See [Targets](Targets) to determine the target names for your ESC and download the latest release [here](https://github.com/neoxic/ESCape32/releases).
 * If installing on a blank ESC, flash the bootloader using a debugger/programmer or via DFU mode.
-* Flash the firmware with the [ESCape32 firmware update utility](https://github.com/neoxic/ESCape32-Update/releases) using a USB-TTL adapter or Betaflight passthrough.
+* Flash the firmware with [ESCape32 Update Utility](https://github.com/neoxic/ESCape32-Tools/releases) using a USB-TTL adapter or Betaflight passthrough.
 * See [Configuration](Configuration) on how to change configuration settings.
 
-___HINT:___ For AM32 ESCs, it is possible to install the bootloader via regular firmware update. See [Tips and tricks](TipsAndTricks) for details.
+___HINT:___ For AM32 ESCs, it is possible to install the bootloader via regular firmware update. See [Tips And Tricks](TipsAndTricks) for details.
 
 
 Step-by-step tutorial
 ---------------------
 
-The following tutorial describes installation procedure for STM32 MCUs using an ST-LINK programmer on Windows. The PowerWriter PWLINK2 programmer is a good alternative choice for a wide variety of MCUs including STM32, AT32, and GD32. Installation using another programmer (or via DFU mode) and/or operating system is similar although will require corresponding software tools.
+The following tutorial describes the installation procedure for STM32 MCUs using an ST-LINK programmer on Windows. The PowerWriter PWLINK2 programmer is a good alternative choice for a wide variety of MCUs including STM32, AT32, and GD32. Installation using another programmer (or via DFU mode) and/or operating system is similar although will require different software tools.
 
 Tools needed:
 
@@ -23,7 +23,7 @@ Please note that the bootloader needs to be installed only __once__. If you have
 
 ### Step 1
 
-Download and install the [ST-LINK utility](https://www.st.com/en/development-tools/stsw-link004.html#get-software) or [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html#get-software).
+Download and install [ST-LINK Utility](https://www.st.com/en/development-tools/stsw-link004.html#get-software) or [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html#get-software).
 
 ### Step 2
 
@@ -37,7 +37,7 @@ Connect the programmer to the ESC:
 
 ![](images/step1.jpg)
 
-Make sure connection mode is set to _Normal_ and reset mode is set to _Software System Reset_ in the ST-LINK utility. If you are still unable to connect to the target, try swapping the SWDIO/SWDCLK wires on the programmer to rule out the possibility that you got them wrong on the pads.
+Make sure connection mode is set to _Normal_ and reset mode is set to _Software System Reset_ in ST-LINK Utility. If you are still unable to connect to the target, try swapping the SWDIO/SWDCLK wires on the programmer to rule out the possibility that you got them wrong on the pads.
 
 ### Step 3
 
@@ -53,7 +53,7 @@ Flash the bootloader:
 
 ___HINT:___ At this stage, you can also flash the firmware at address `0x8001000` in order to skip the remaining steps.
 
-Don't forget to power cycle the ESC before proceeding to the next step!
+Power cycle the ESC and check voltage on the signal line. It should read around 3.3V.
 
 ### Step 5
 
@@ -82,27 +82,21 @@ For connection via Betaflight, use KISS ESC passthrough mode:
 		escprog ki 3  # Connect to ESC 4
 
 5. Close Betaflight Configurator.
-6. Use Betaflight serial device (COM port) for __one-way__ connection.
+6. Use Betaflight's serial device (COM port) for __one-way__ connection.
 
 
 ### Step 6
 
-Run the firmware update utility to upload the firmware to the ESC. For example:
+Run the update utility to upload the firmware to the ESC. For example:
 
 ```
 escape32-update -d /dev/ttyS8 firmware.bin
 ```
 
-In the above example, COM9 is specified as `/dev/ttyS8`, i.e. COM1 -> `/dev/ttyS0`, COM2 -> `/dev/ttyS1`, etc.
+In the above example, COM9 is specified as `/dev/ttyS8`, i.e. COM1 → `/dev/ttyS0`, COM2 → `/dev/ttyS1`, etc.
 
-In case of __one-way__ connection, run the firmware update utility with the option `-f` to force an update. For example:
+In case of __one-way__ connection, run the update utility with the option `-f` to force the update. For example:
 
 ```
 escape32-update -d /dev/ttyS8 -f firmware.bin
-```
-
-In case of Betaflight passthrough, add an extra `-f`:
-
-```
-escape32-update -d /dev/ttyS8 -ff firmware.bin
 ```
