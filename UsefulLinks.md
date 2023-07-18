@@ -1,0 +1,9 @@
+* DSHOT
+	+ https://brushlesswhoop.com/dshot-and-bidirectional-dshot/
+	+ https://github.com/bird-sanctuary/extended-dshot-telemetry
+	+ https://github.com/betaflight/betaflight/pull/7264
+	+ https://github.com/betaflight/betaflight/pull/11694#issuecomment-1167992943
+* iBUS
+	+ https://www.flysky-cn.com/journal/2020/2/8/flysky-and-major-fc-companies-cooperate-with-the-fireware-upgrade-announcement
+* S.Port
+	+ https://github.com/Hwurzburg/FrskyTelemetryScript/wiki/FrSky-SPort-protocol-specs

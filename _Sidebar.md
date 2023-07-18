@@ -8,6 +8,7 @@ Contents
 * [Targets](Targets)
 * [Installation](Installation)
 * [Configuration](Configuration)
-* [Tips And Tricks](TipsAndTricks)
+* [Tips and Tricks](TipsAndTricks)
 * [Reference Hardware](ReferenceHardware)
+* [Useful Links](UsefulLinks)
 * [Acknowledgments](Acknowledgments)

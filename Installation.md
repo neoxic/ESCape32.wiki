@@ -6,13 +6,13 @@ General steps
 * Flash the firmware with [ESCape32 Update Utility](https://github.com/neoxic/ESCape32-Tools/releases) using a USB-TTL adapter or Betaflight passthrough.
 * See [Configuration](Configuration) on how to change configuration settings.
 
-___HINT:___ For AM32 ESCs, it is possible to install the bootloader via regular firmware update. See [Tips And Tricks](TipsAndTricks) for details.
+___HINT:___ For AM32 ESCs, it is possible to install the bootloader via regular firmware update. See [Tips and Tricks](TipsAndTricks) for details.
 
 
 Step-by-step tutorial
 ---------------------
 
-The following tutorial describes the installation procedure for STM32 MCUs using an ST-LINK programmer on Windows. The PowerWriter PWLINK2 programmer is a good alternative choice for a wide variety of MCUs including STM32, AT32, and GD32. Installation using another programmer (or via DFU mode) and/or operating system is similar although will require different software tools.
+The following tutorial describes the installation procedure for STM32 MCUs using an ST-LINK programmer on Windows. The PowerWriter PWLINK2 programmer is a good alternative choice for a wide variety of MCUs including STM32, AT32, and GD32. Installation using another programmer (or via DFU mode) and/or operating system is similar although will require different software tools. Please join our Discord server for more information on flashing.
 
 Tools needed:
 
@@ -72,9 +72,9 @@ For __one-way__ connection, connect the ESC to the TX and GND pins:
 For connection via Betaflight, use KISS ESC passthrough mode:
 
 1. Open Betaflight Configurator.
-2. Make sure ESCSERIAL resource is assigned to PPM pin (or any other pin with a timer).
-3. Go to _Motors_, set _ESC/Motor protocol_ to _DISABLED_, and click _Save and Reboot_.
-4. After reboot, go to _CLI_ and type one of the following to enter passthrough mode:
+2. Go to _Motors_, set _ESC/Motor protocol_ to _DISABLED_, and click _Save and Reboot_.
+3. Make sure ESCSERIAL resource is assigned to an __inactive__ pin with a timer.
+4. Go to _CLI_ and type one of the following to enter passthrough mode:
 
 		escprog ki 0  # Connect to ESC 1
 		escprog ki 1  # Connect to ESC 2
@@ -87,10 +87,10 @@ For connection via Betaflight, use KISS ESC passthrough mode:
 
 ### Step 6
 
-Run the update utility to upload the firmware to the ESC. For example:
+Run the update utility to write protect the bootloader and upload the firmware to the ESC. For example:
 
 ```
-escape32-update -d /dev/ttyS8 firmware.bin
+escape32-update -P1 -d /dev/ttyS8 firmware.bin
 ```
 
 In the above example, COM9 is specified as `/dev/ttyS8`, i.e. COM1 → `/dev/ttyS0`, COM2 → `/dev/ttyS1`, etc.
@@ -98,5 +98,5 @@ In the above example, COM9 is specified as `/dev/ttyS8`, i.e. COM1 → `/dev/tty
 In case of __one-way__ connection, run the update utility with the option `-f` to force the update. For example:
 
 ```
-escape32-update -d /dev/ttyS8 -f firmware.bin
+escape32-update -P1 -d /dev/ttyS8 -f firmware.bin
 ```

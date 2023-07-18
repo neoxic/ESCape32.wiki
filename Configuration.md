@@ -44,9 +44,9 @@ In case of __one-way__ connection when the ESC is connected to the TX and GND pi
 For connection via Betaflight, use KISS ESC passthrough mode:
 
 1. Open Betaflight Configurator.
-2. Make sure ESCSERIAL resource is assigned to PPM pin (or any other pin with a timer).
-3. Go to _Motors_, set _ESC/Motor protocol_ to _DISABLED_, and click _Save and Reboot_.
-4. After reboot, go to _CLI_ and type one of the following to enter passthrough mode:
+2. Go to _Motors_, set _ESC/Motor protocol_ to _DISABLED_, and click _Save and Reboot_.
+3. Make sure ESCSERIAL resource is assigned to an __inactive__ pin with a timer.
+4. Go to _CLI_ and type one of the following to enter passthrough mode:
 
 		escprog ki 0  # Connect to ESC 1
 		escprog ki 1  # Connect to ESC 2
@@ -86,6 +86,16 @@ Examples depending on socat's flavour:
 socat - /dev/ttyUSB0,rawer,b38400
 socat - /dev/cu.usbserial-0001,rawer,ispeed=38400,ospeed=38400
 ```
+
+
+Connecting via PuTTY on Windows
+-------------------------------
+
+Since standard PuTTY uses CR as EOL for serial connections, download [modified PuTTY](https://www.grzegorz.net/pliki/putty-crlf.zip).
+
+Open a serial connection, turn on echo, and enable CR/LF:
+
+![](images/putty.jpg)
 
 
 Commands
@@ -239,7 +249,7 @@ Maximum throttle in servo PWM mode (µs).
 #### `input_mode: 0`
 
 Input mode:
-- `0`: servo PWM, DSHOT
+- `0`: servo PWM, Oneshot125, DSHOT
 - `1`: analog
 - `2`: serial (+)
 - `3`: iBUS
@@ -307,3 +317,7 @@ Sound volume (%) [0..100].
 #### `beacon: 50`
 
 Beacon volume (%) [0..100].
+
+#### `led: 0`
+
+LED on/off bits [0..15].
