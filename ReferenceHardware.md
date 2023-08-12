@@ -4,7 +4,7 @@ Typical pinouts
 Variations are possible depending on configuration, e.g. custom gate-to-feedback mapping, analog LEDs, no voltage/current sense, etc.
 
 
-#### STM32F051, AT32F421, GD32E230
+#### STM32F051, AT32F421, GD32E230, GD32F350
 
 | Pin  | I/O | Description        |
 |------|-----|--------------------|

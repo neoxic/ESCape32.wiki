@@ -1,4 +1,4 @@
-Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your ESC in the chart, determine the input pin by measuring resistance between an MCU pin and the signal pad (it should normally read around 50-500Ω or so). Alternatively, you can flash each bootloader that matches your MCU and measure voltage on the signal pad (it should read 3.3V). After you have determined the input pin and flashed the correct bootloader, try flashing targets that correspond to your MCU and input pin one by one. Don't worry, you won't fry your ESC this way. Please join our Discord server for information on pinouts, flashing, etc.
+Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your ESC in the chart, please join our Discord server for thorough investigation into your ESC.
 
 <table>
 <tr><th rowspan="2">MCU</th>
@@ -62,7 +62,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		T-Motor 55A<br>
 	</td>
 </tr>
-<tr><td rowspan="7" valign="top">STM32G071</td>
+<tr><td rowspan="8" valign="top">STM32G071</td>
 	<td rowspan="1" valign="top">PA2</td>
 	<td rowspan="1" valign="top">BOOT2_PA2</td>
 	<td valign="top">ESCAPE1</td>
@@ -87,8 +87,8 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		T-Motor G071<br>
 	</td>
 </tr>
-<tr><td rowspan="3" valign="top">PB4</td>
-	<td rowspan="3" valign="top">BOOT2_PB4</td>
+<tr><td rowspan="4" valign="top">PB4</td>
+	<td rowspan="4" valign="top">BOOT2_PB4</td>
 	<td valign="top">FLYCOLOR2</td>
 	<td>
 		Flycolor Francy 2 20A/30A/40A/50A<br>
@@ -102,12 +102,16 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><td valign="top">NEUTRONRC1</td>
 	<td>
 		NeutronRC G071 Single 70A<br>
+	</td>
+</tr>
+<tr><td valign="top">NEUTRONRC3</td>
+	<td>
 		NeutronRC G071 4-in-1 50A<br>
 	</td>
 </tr>
-<tr><td rowspan="3" valign="top">AT32F421</td>
-	<td rowspan="3" valign="top">PA2</td>
-	<td rowspan="3" valign="top">BOOT3_PA2</td>
+<tr><td rowspan="4" valign="top">AT32F421</td>
+	<td rowspan="4" valign="top">PA2</td>
+	<td rowspan="4" valign="top">BOOT3_PA2</td>
 	<td valign="top">AIRBOT1</td>
 	<td>
 		Airbot Wraith32 V2.2 35A<br>
@@ -122,6 +126,10 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><td valign="top">NEUTRONRC2</td>
 	<td>
 		NeutronRC 4-in-1 45A<br>
+	</td>
+</tr>
+<tr><td valign="top">NEUTRONRC4</td>
+	<td>
 		NeutronRC AIO Mini 12A<br>
 	</td>
 </tr>
@@ -131,6 +139,14 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 	<td valign="top">SKYSTARS1</td>
 	<td>
 		Skystars Talon32 40A (converted to PA2)
+	</td>
+</tr>
+<tr><td rowspan="1" valign="top">GD32F350</td>
+	<td rowspan="1" valign="top">PB4</td>
+	<td rowspan="1" valign="top">BOOT1_PB4</td>
+	<td valign="top">LUMENIER1</td>
+	<td>
+		Lumenier Razor Pro F3 45A
 	</td>
 </tr>
 </table>

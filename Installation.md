@@ -87,10 +87,10 @@ For connection via Betaflight, use KISS ESC passthrough mode:
 
 ### Step 6
 
-Run the update utility to write protect the bootloader and upload the firmware to the ESC. For example:
+Run the update utility to upload the firmware to the ESC. For example:
 
 ```
-escape32-update -P1 -d /dev/ttyS8 firmware.bin
+escape32-update -d /dev/ttyS8 firmware.bin
 ```
 
 In the above example, COM9 is specified as `/dev/ttyS8`, i.e. COM1 → `/dev/ttyS0`, COM2 → `/dev/ttyS1`, etc.
@@ -98,5 +98,5 @@ In the above example, COM9 is specified as `/dev/ttyS8`, i.e. COM1 → `/dev/tty
 In case of __one-way__ connection, run the update utility with the option `-f` to force the update. For example:
 
 ```
-escape32-update -P1 -d /dev/ttyS8 -f firmware.bin
+escape32-update -d /dev/ttyS8 -f firmware.bin
 ```

@@ -15,8 +15,8 @@ DSHOT programming
 |    21   | Turtle mode on                    |
 |  22-25  | LED 1-4 on                        |
 |  26-29  | LED 1-4 off                       |
-|    40   | Increase motor timing             |
-|    41   | Decrease motor timing             |
+|    40   | Select motor timing               |
+|    41   | Select PWM frequency              |
 |    42   | Increase acceleration ramping     |
 |    43   | Decrease acceleration ramping     |
 |    47   | Reset settings to defaults        |
@@ -24,10 +24,21 @@ DSHOT programming
 Commands 40-47 are non-standard hence they must be manually repeated at least 6 times. They beep the new value back. For example:
 
 ```
-dshotprog 255 40 40 40 40 40 40  # Increase "timing" value by 1
-dshotprog 255 41 41 41 41 41 41  # Decrease "timing" value by 1
+dshotprog 255 40 40 40 40 40 40  # Select the next timing value
 dshotprog 255 12  # Save settings
 ```
+
+Command 41 (select PWM frequency) selects the next value that corresponds to the following settings:
+
+| # | `freq_min` | `freq_max` |
+|---|-----------:|-----------:|
+| 1 |         24 |         48 |
+| 2 |         28 |         56 |
+| 3 |         32 |         64 |
+| 4 |         36 |         72 |
+| 5 |         40 |         80 |
+| 6 |         44 |         88 |
+| 7 |         48 |         96 |
 
 
 CLI (command line interface)
@@ -215,7 +226,7 @@ Maximum power during spin-up (%) [1..25]. Higher values give more power to the m
 
 Acceleration ramping (0.1*X %/ms) [1..100]. This value controls power increase during acceleration. Should the motor stutter on a full throttle punch, try decreasing it. Alternatively, you can try increasing `timing` albeit at the cost of efficiency and torque.
 
-#### `duty_drag: 0`
+#### `duty_drag: 75`
 
 Drag brake amount when the motor is stopped (%) [0..100]. This value is also a starting brake amount in proportional brake mode.
 
@@ -321,3 +332,11 @@ Beacon volume (%) [0..100].
 #### `led: 0`
 
 LED on/off bits [0..15].
+
+#### `brushed: 0`
+
+Enable brushed mode:
+- `0`: off
+- `1`: on
+
+In this mode, the ESC can be used with brushed motors connected to phases A and B (or C and B). The following settings have no effect: `timing`, `sine_range`, `sine_power`, `freq_max`, `duty_spup`.
