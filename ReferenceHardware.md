@@ -9,8 +9,8 @@ Variations are possible depending on configuration, e.g. custom gate-to-feedback
 | Pin  | I/O | Description        |
 |------|-----|--------------------|
 | PA2  | I/O | Signal line        |
+| PA15 | IN  | AUX (*)            |
 | PB6  | I/O | Telemetry          |
-| PA15 | OUT | TX (*)             |
 | PB7  | OUT | WS2812 LED         |
 | PA8  | OUT | High gate A        |
 | PA9  | OUT | High gate B        |
@@ -26,13 +26,13 @@ Variations are possible depending on configuration, e.g. custom gate-to-feedback
 | PA3  | AIN | Current sense      |
 
 
-#### STM32G071xB
+#### STM32G071 (except for xN)
 
 | Pin  | I/O | Description        |
 |------|-----|--------------------|
 | PA2  | I/O | Signal line        |
+| PA15 | IN  | AUX (*)            |
 | PB6  | I/O | Telemetry          |
-| PA15 | OUT | TX (*)             |
 | PB8  | OUT | WS2812 LED         |
 | PA8  | OUT | High gate A        |
 | PA9  | OUT | High gate B        |

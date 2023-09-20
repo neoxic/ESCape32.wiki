@@ -17,18 +17,19 @@ DSHOT programming
 |  26-29  | LED 1-4 off                       |
 |    40   | Select motor timing               |
 |    41   | Select PWM frequency              |
-|    42   | Increase acceleration ramping     |
-|    43   | Decrease acceleration ramping     |
+|    42   | Select maximum duty cycle ramp    |
+|    43   | Increase acceleration slew rate   |
+|    44   | Decrease acceleration slew rate   |
 |    47   | Reset settings to defaults        |
 
-Commands 40-47 are non-standard hence they must be manually repeated at least 6 times. They beep the new value back. For example:
+Commands 40-47 are non-standard hence they must be manually repeated at least 6 times. They beep the new value back (see [`beep`](#beep)). For example:
 
 ```
 dshotprog 255 40 40 40 40 40 40  # Select the next timing value
 dshotprog 255 12  # Save settings
 ```
 
-Command 41 (select PWM frequency) selects the next value that corresponds to the following settings:
+__Command 41__ (select PWM frequency) selects the next value that corresponds to the following settings:
 
 | # | `freq_min` | `freq_max` |
 |---|-----------:|-----------:|
@@ -40,6 +41,8 @@ Command 41 (select PWM frequency) selects the next value that corresponds to the
 | 6 |         44 |         88 |
 | 7 |         48 |         96 |
 
+__Command 42__ (select maximum duty cycle ramp) selects the next value from [0..10] range that sets `duty_ramp` in tens of kERPM, i.e. the value of 5 (five beeps) translates to `set duty_ramp 50` and so on.
+
 
 CLI (command line interface)
 ----------------------------
@@ -48,7 +51,7 @@ The firmware features a UNIX-style console (no echo, LF as EOL) on the signal li
 
 ![](images/onewire.png)
 
-In case of __one-way__ connection when the ESC is connected to the TX and GND pins or via Betaflight, type `beep` to enable audio feedback mode. You should hear a beep in return.
+In case of __one-way__ connection when the ESC is connected to the TX and GND pins or via Betaflight, type [`beep`](#beep) to enable audio feedback mode. You should hear a beep in return.
 
 ![](images/oneway2.jpg)
 
@@ -160,7 +163,7 @@ Set the current throttle position as `value` between -2000 (full reverse) and 20
 
 #### `beep`
 
-Enable audio feedback mode. This command also beeps the last value. In the following example, the last two commands beep the current timing value:
+Enable audio feedback mode (communicate values using the number of beeps). This command also beeps the last value. In the following example, the last two commands beep the current timing value:
 
 ```
 beep
@@ -208,7 +211,7 @@ Minimum PWM frequency (kHz) [16..48].
 
 #### `freq_max: 48`
 
-Maximum PWM frequency (kHz) [16..96]. Smooth transition from minimum to maximum PWM frequency happens across 30000-60000 ERPM range.
+Maximum PWM frequency (kHz) [16..96]. Smooth transition from minimum to maximum PWM frequency happens across [30..60] kERPM range.
 
 #### `duty_min: 1`
 
@@ -220,11 +223,15 @@ Maximum duty cycle (%) [1..100].
 
 #### `duty_spup: 10`
 
-Maximum power during spin-up (%) [1..25]. Higher values give more power to the motor until the first sync'ed revolution, yet may increase the risk of overheating should the motor get jammed during a full throttle punch. ___Do not exceed the default value unless you know what you are doing.___
+Maximum duty cycle during spin-up (%) [1..25]. Higher values give more power to the motor until the first sync'ed revolution, yet may increase the risk of overheating should the motor get jammed during a full throttle punch. ___Do not exceed the default value unless you know what you are doing.___
 
-#### `duty_ramp: 25`
+#### `duty_ramp: 0`
 
-Acceleration ramping (0.1*X %/ms) [1..100]. This value controls power increase during acceleration. Should the motor stutter on a full throttle punch, try decreasing it. Alternatively, you can try increasing `timing` albeit at the cost of efficiency and torque.
+Maximum duty cycle ramp (kERPM) [0..100]. This value enables maximum power limiting between 25% and 100% based on RPM. It is most useful for taming a throttle punch at lower RPM.
+
+#### `duty_rate: 25`
+
+Acceleration slew rate (0.1*X %/ms) [1..100]. This value controls the speed of power increase during acceleration. Should the motor stutter on a full throttle punch, try decreasing this value. Alternatively, you can try increasing `timing` albeit at the cost of efficiency and torque.
 
 #### `duty_drag: 75`
 
@@ -236,6 +243,16 @@ Throttle mode:
 - `0`: forward
 - `1`: forward/reverse
 - `2`: forward/brake/reverse (proportional brake mode)
+
+#### `throt_set: 0`
+
+Preset throttle (%) [0..100]. This value also serves as minimum throttle in analog mode. Arming must be disabled before a non-zero value can be set. For example:
+
+```
+set arm 0
+set volume 0
+set throt_set 10
+```
 
 #### `throt_cal: 1`
 
@@ -262,31 +279,42 @@ Maximum throttle in servo PWM mode (µs).
 Input mode:
 - `0`: servo PWM, Oneshot125, DSHOT
 - `1`: analog
-- `2`: serial (+)
+- `2`: serial
 - `3`: iBUS
-- `4`: SBUS (*)
+- `4`: SBUS
 
-Mode 1 is available on ESCs with PA2/PA6 input pin. Modes 2-4 are available on ESCs with PA2 input pin.
+Analog mode:
 
-(+) 16-bit value (first low byte, then high byte) is received at 115200 baud 8N1 following by at least one idle character, lower 12 bits are throttle value from -2000 (full reverse) to 2000 (full forward), higher 4 bits are CRC (XOR'ed nibbles), update rate is 40Hz or higher.
+* Available on ESCs with PA2/PA6 input pin.
+* Throttle is unidirectional.
+* Minimum throttle is 0.1V (anything below is zero throttle).
+* Maximum throttle is 3.2V and above.
 
-(*) Uninverted on AT32F421 MCU.
+Serial mode:
+
+* Available on ESCs with PA2 input pin.
+* 16-bit value (first low byte, then high byte) is received at 115200 baud 8N1 following by at least one idle character.
+* Lower 12 bits are throttle value from -2000 (full reverse) to 2000 (full forward).
+* Higher 4 bits are CRC (XOR'ed nibbles).
+* Update rate is 40Hz or higher.
+
+SBUS is uninverted on AT32F421 MCU.
 
 #### `input_chid: 0`
 
-iBUS/SBUS channel ID [0 - off, 1..14 - iBUS, 1..16 - SBUS].
+Serial channel ID [0 - off, 1..14 - iBUS, 1..16 - SBUS].
 
 #### `telem_mode: 0`
 
 Telemetry mode:
 - `0`: KISS
-- `1`: KISS auto (+)
+- `1`: KISS auto
 - `2`: iBUS
-- `3`: S.Port (*)
+- `3`: S.Port
 
-(+) Telemetry data is sent every 32ms.
+In KISS auto mode, telemetry data is sent every 32ms.
 
-(*) Uninverted on AT32F421 MCU.
+S.Port is uninverted on AT32F421 MCU.
 
 #### `telem_phid: 0`
 
