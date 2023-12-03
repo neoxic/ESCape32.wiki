@@ -9,7 +9,7 @@ Variations are possible depending on configuration, e.g. custom gate-to-feedback
 | Pin  | I/O | Description        |
 |------|-----|--------------------|
 | PA2  | I/O | Signal line        |
-| PA15 | IN  | AUX (*)            |
+| PA15 | IN  | AUX input (*)      |
 | PB6  | I/O | Telemetry          |
 | PB7  | OUT | WS2812 LED         |
 | PA8  | OUT | High gate A        |
@@ -31,7 +31,7 @@ Variations are possible depending on configuration, e.g. custom gate-to-feedback
 | Pin  | I/O | Description        |
 |------|-----|--------------------|
 | PA2  | I/O | Signal line        |
-| PA15 | IN  | AUX (*)            |
+| PA15 | IN  | AUX input (*)      |
 | PB6  | I/O | Telemetry          |
 | PB8  | OUT | WS2812 LED         |
 | PA8  | OUT | High gate A        |
@@ -45,10 +45,10 @@ Variations are possible depending on configuration, e.g. custom gate-to-feedback
 | PB4  | AIN | Feedback C         |
 | PA0  | AIN | Feedback reference |
 | PB7  | AIN | Feedback reference |
-| PA5  | AIN | Voltage sense      |
+| PA6  | AIN | Voltage sense      |
 | PA4  | AIN | Current sense      |
 
-(*) Reserved for full-duplex serial/CLI
+(*) PA15 can be automatically used as RX (and PA2 as TX) for two-wire connection to bootloader/CLI.
 
 
 Typical schematics

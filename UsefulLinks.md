@@ -3,6 +3,7 @@
 	+ https://github.com/bird-sanctuary/extended-dshot-telemetry
 	+ https://github.com/betaflight/betaflight/pull/7264
 	+ https://github.com/betaflight/betaflight/pull/11694#issuecomment-1167992943
+	+ https://github.com/bitdump/BLHeli/blob/master/BLHeli_32%20ARM/BLHeli_32%20Firmware%20specs/Digital_Cmd_Spec.txt
 * iBUS
 	+ https://www.flysky-cn.com/journal/2020/2/8/flysky-and-major-fc-companies-cooperate-with-the-fireware-upgrade-announcement
 * S.Port

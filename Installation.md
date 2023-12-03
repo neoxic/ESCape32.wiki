@@ -6,7 +6,10 @@ General steps
 * Flash the firmware with [ESCape32 Update Utility](https://github.com/neoxic/ESCape32-Tools/releases) using a USB-TTL adapter or Betaflight passthrough.
 * See [Configuration](Configuration) on how to change configuration settings.
 
-___HINT:___ For AM32 ESCs, it is possible to install the bootloader via regular firmware update. See [Tips and Tricks](TipsAndTricks) for details.
+___Tips:___
+
+1. For AM32 ESCs, it is possible to install the bootloader via regular firmware update. See [Tips and Tricks](TipsAndTricks#migrating-from-am32) for details.
+2. [ESCape32 Wi-Fi Link](WiFiLink) can be used for flashing the firmware.
 
 
 Step-by-step tutorial
@@ -51,7 +54,7 @@ Flash the bootloader:
 
 ![](images/step3.jpg)
 
-___HINT:___ At this stage, you can also flash the firmware at address `0x8001000` in order to skip the remaining steps.
+___Tip:___ At this stage, you can also flash the firmware at address `0x8001000` in order to skip the remaining steps.
 
 Power cycle the ESC and check voltage on the signal line. It should read around 3.3V.
 
@@ -61,7 +64,7 @@ Plug in the USB-TTL adapter and determine its COM port number:
 
 ![](images/step4.jpg)
 
-Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one-wire __two-way__ connection with the ESC:
+Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one-wire __two-way__ connection with the ESC (except for boards with AUX input):
 
 ![](images/onewire.png)
 
@@ -81,7 +84,7 @@ For connection via Betaflight, use KISS ESC passthrough mode:
 		escprog ki 2  # Connect to ESC 3
 		escprog ki 3  # Connect to ESC 4
 
-5. Close Betaflight Configurator.
+5. Close Betaflight Configurator. __(IMPORTANT!!!)__
 6. Use Betaflight's serial device (COM port) for __one-way__ connection.
 
 
