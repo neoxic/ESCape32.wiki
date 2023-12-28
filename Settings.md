@@ -32,11 +32,11 @@ Motor timing (3.75*X degrees) [1..7].
 
 #### `sine_range: 0`
 
-Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode. Additionally, increasing `duty_min` a notch can help smooth out transition between sine startup and normal drive. Damped mode must be enabled (the default) before sine startup mode can be activated.
+Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode (crawler mode). Additionally, increasing `duty_min` a notch can help smooth out transition between sine startup and normal drive. Damped mode must be enabled (the default) before sine startup mode can be activated.
 
 #### `sine_power: 8`
 
-Sine startup power (%) [1..15]. ___Use caution because higher values may lead to motor overheating.___
+Sine startup power (%) [1..15]. ___Use caution because higher values may lead to overheating.___
 
 #### `freq_min: 24`
 
@@ -56,19 +56,19 @@ Maximum duty cycle (%) [1..100]. This value sets power level at maximum throttle
 
 #### `duty_spup: 10`
 
-Maximum duty cycle during spin-up (%) [1..25]. Higher values give more power to the motor until the first sync'ed revolution, yet may increase the risk of overheating should the motor get jammed during a full throttle punch. ___Do not exceed the default value unless you know what you are doing.___
+Maximum duty cycle during spin-up (%) [1..50]. Higher values give more power to the motor until the first sync'ed revolution, yet may increase the risk of overheating should the motor get jammed during a full throttle punch. ___Do not exceed the default value unless you know what you are doing.___
 
 #### `duty_ramp: 0`
 
-Maximum duty cycle ramp (kERPM) [0..100]. This value enables maximum power limiting between 25% and 100% based on RPM. It is most useful for taming a throttle punch at lower RPM.
+Maximum duty cycle ramp (kERPM) [0..100]. This value enables maximum power limiting between `duty_spup` and 100% based on RPM. It is most useful for taming a throttle punch at lower RPM.
 
 #### `duty_rate: 25`
 
 Acceleration slew rate (0.1*X %/ms) [1..100]. This value controls the speed of power increase during acceleration. Should the motor stutter on a full throttle punch, try decreasing this value. Alternatively, you can try increasing `timing` albeit at the cost of efficiency and torque.
 
-#### `duty_drag: 75`
+#### `duty_drag: 0`
 
-Drag brake amount when the motor is stopped (%) [0..100]. This value is also a starting brake amount in proportional brake mode.
+Drag brake amount when the motor is stopped (%) [0..100]. This value is also a starting brake amount in proportional brake mode (RC car mode).
 
 #### `throt_mode: 0`
 
@@ -97,24 +97,25 @@ This mode works by aligning the internal clock with servo PWM period that is a m
 
 #### `throt_min: 1000`
 
-Minimum throttle in servo PWM mode (µs).
+Minimum throttle setpoint (µs).
 
 #### `throt_mid: 1500`
 
-Middle throttle in servo PWM mode (µs).
+Middle throttle setpoint (µs).
 
 #### `throt_max: 2000`
 
-Maximum throttle in servo PWM mode (µs).
+Maximum throttle setpoint (µs).
 
 #### `input_mode: 0`
 
 Input mode:
-- `0`: servo PWM, Oneshot125, DSHOT
+- `0`: servo/Oneshot125/DSHOT
 - `1`: analog
 - `2`: serial
 - `3`: iBUS
-- `4`: SBUS
+- `4`: SBUS/SBUS2
+- `5`: CRSF
 
 Analog mode:
 
@@ -126,16 +127,61 @@ Analog mode:
 Serial mode:
 
 * Available on ESCs with PA2 input pin.
-* 16-bit value (first low byte, then high byte) is received at 115200 baud 8N1 following by at least one idle character.
-* Lower 12 bits are throttle value from -2000 (full reverse) to 2000 (full forward).
-* Higher 4 bits are CRC (XOR'ed nibbles).
+* 460800 baud, 8 data bits, no parity, 1 stop bit.
 * Update rate is 40Hz or higher.
+* Inbound frame format:
+	- Byte0: descriptor
+		- Low nibble: value type
+			- `0x0`: none
+			- `0x1`: throttle [-2000...2000]
+			- `0x2`: reversed motor direction [0..1]
+			- `0x3`: drag brake amount [0..100]
+			- `0x4`: LED on/off bits [0..15]
+		- High nibble: request type
+			- `0x0`: none
+			- `0x8`: combined telemetry
+			- `0x9`: electrical revolution time (µs)
+			- `0xA`: temperature (˚C)
+			- `0xB`: voltage (V/100)
+			- `0xC`: current (A/100)
+			- `0xD`: consumption (mAh)
+	- Byte1: value (low byte)
+	- Byte2: value (high byte)
+	- Byte3: CRC8 (byte0..byte2)
+* Outbound frame format:
+	- Combined telemetry (`0x8`):
+		- Byte0: temperature
+		- Byte1: voltage (low byte)
+		- Byte2: voltage (high byte)
+		- Byte3: current (low byte)
+		- Byte4: current (high byte)
+		- Byte5: consumption (low byte)
+		- Byte6: consumption (high byte)
+		- Byte7: electrical revolution time (low byte)
+		- Byte8: electrical revolution time (high byte)
+		- Byte9: CRC8 (byte0..byte8)
+	- Individual telemetry values (`0x9`..`0xD`):
+		- Byte0: value (low byte)
+		- Byte1: value (high byte)
+		- Byte2: CRC8 (byte0..byte1)
 
-SBUS is uninverted on AT32F421 MCU.
+SBUS/SBUS2 is uninverted on AT32F421 MCU. To enable SBUS2 telemetry, `telem_mode` must be set to 0 (KISS), and a non-zero physical ID must be assigned using `telem_phid` to determine telemetry slot range:
+
+| ID | Slots  |
+|:--:|:------:|
+|  1 |  3..7  |
+|  2 | 11..15 |
+|  3 | 19..23 |
+|  4 | 27..31 |
+
+Three sensors are exposed on the bus by the firmware (ID=1 as an example):
+1) SBS-01T - slot 3 (temperature)
+2) SBS-01R - slot 4 (RPM)
+3) SBS-01C - slot 5 (current), slot 6 (voltage), slot 7 (consumption)
 
 #### `input_chid: 0`
 
-Serial channel ID [0 - off, 1..14 - iBUS, 1..16 - SBUS].
+Serial channel ID [0 - off, 1..14 - iBUS, 1..16 - SBUS/SBUS2/CRSF].
 
 #### `telem_mode: 0`
 
@@ -144,14 +190,15 @@ Telemetry mode:
 - `1`: KISS auto
 - `2`: iBUS
 - `3`: S.Port
+- `4`: CRSF
 
-In KISS auto mode, telemetry data is sent every 32ms.
+In KISS auto and CRSF mode, telemetry data is sent every 32ms.
 
 S.Port is uninverted on AT32F421 MCU.
 
 #### `telem_phid: 0`
 
-S.Port physical ID [0 - off, 1..28].
+Telemetry physical ID [0 - off, 1..3 - iBUS, 1..28 - S.Port, 1..4 - SBUS2].
 
 #### `telem_poles: 14`
 

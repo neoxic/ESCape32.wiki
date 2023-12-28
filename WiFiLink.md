@@ -13,6 +13,11 @@ Screenshots
 
 ![](images/wifilink.png)
 
+Dedicated Wi-Fi Link board
+--------------------------
+
+![](images/wifilink-board.jpg)
+
 C3 Super Mini board
 -------------------
 

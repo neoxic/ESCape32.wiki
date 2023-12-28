@@ -9,12 +9,17 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><th>Bootloader</th>
 	<th>Firmware</th>
 </tr>
-<tr><td rowspan="8" valign="top">STM32F051</td>
-	<td rowspan="5" valign="top">PA2</td>
-	<td rowspan="5" valign="top">BOOT1_PA2</td>
+<tr><td rowspan="9" valign="top">STM32F051</td>
+	<td rowspan="6" valign="top">PA2</td>
+	<td rowspan="6" valign="top">BOOT1_PA2</td>
 	<td valign="top">AIRBOT2</td>
 	<td>
 		Airbot Wraith32 Mini 25A<br>
+	</td>
+</tr>
+<tr><td valign="top">DYS1</td>
+	<td>
+		DYS Aria 70A<br>
 	</td>
 </tr>
 <tr><td valign="top">EMAX1</td>

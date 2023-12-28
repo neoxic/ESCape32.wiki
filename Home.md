@@ -22,4 +22,4 @@ Donations
 
 ESCape32 is free for everyone to enjoy. If you would like to share some of the joy, please click on the button:
 
-[![PayPal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/donate/?business=YE2Y7GF7MCCAY&item_name=escape32.org)
+[![PayPal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/donate/?business=YE2Y7GF7MCCAY&item_name=escape32.org&currency_code=CAD)

@@ -48,7 +48,7 @@ Variations are possible depending on configuration, e.g. custom gate-to-feedback
 | PA6  | AIN | Voltage sense      |
 | PA4  | AIN | Current sense      |
 
-(*) PA15 can be automatically used as RX (and PA2 as TX) for two-wire connection to bootloader/CLI.
+(*) PA15 can be used as RX and PA2 as TX for two-wire connection to bootloader/CLI (enabled via `IO_AUX`).
 
 
 Typical schematics
