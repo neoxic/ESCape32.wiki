@@ -43,7 +43,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><td valign="top">TMOTOR1</td>
 	<td>
 		Racerstar Tattoo 8A<br>
-		T-Motor 45A<br>
+		T-Motor F45A<br>
 	</td>
 </tr>
 <tr><td rowspan="3" valign="top">PB4</td>
@@ -64,15 +64,20 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		FlightOne MegaBolt Extreme 4-in-1 50A<br>
 		NeutronRC F051<br>
 		Skystars KM-55A<br>
-		T-Motor 55A<br>
+		T-Motor F35A/F55A<br>
 	</td>
 </tr>
-<tr><td rowspan="8" valign="top">STM32G071</td>
-	<td rowspan="1" valign="top">PA2</td>
-	<td rowspan="1" valign="top">BOOT2_PA2</td>
+<tr><td rowspan="9" valign="top">STM32G071</td>
+	<td rowspan="2" valign="top">PA2</td>
+	<td rowspan="2" valign="top">BOOT2_PA2_X</td>
 	<td valign="top">ESCAPE1</td>
 	<td>
 		ESCape32 50A<br>
+	</td>
+</tr>
+<tr><td valign="top">ESCAPE2</td>
+	<td>
+		ESCape32 Mini 25A<br>
 	</td>
 </tr>
 <tr><td rowspan="3" valign="top">PA6</td>
@@ -114,8 +119,8 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		NeutronRC G071 4-in-1 50A<br>
 	</td>
 </tr>
-<tr><td rowspan="4" valign="top">AT32F421</td>
-	<td rowspan="4" valign="top">PA2</td>
+<tr><td rowspan="5" valign="top">AT32F421</td>
+	<td rowspan="5" valign="top">PA2</td>
 	<td rowspan="4" valign="top">BOOT3_PA2</td>
 	<td valign="top">AIRBOT1</td>
 	<td>
@@ -138,6 +143,12 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		NeutronRC AIO Mini 12A<br>
 	</td>
 </tr>
+<tr><td rowspan="1" valign="top">BOOT3_PA2_X</td>
+	<td valign="top">ESCAPE3</td>
+	<td>
+		ESCape32 Mini 25A<br>
+	</td>
+</tr>
 <tr><td rowspan="1" valign="top">GD32E230</td>
 	<td rowspan="1" valign="top">PA2</td>
 	<td rowspan="1" valign="top">BOOT1_PA2</td>
@@ -155,3 +166,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 	</td>
 </tr>
 </table>
+
+Bootloader suffix notation:
+- `X`: extended (capable of two-wire communication via PA15:RX and PA2:TX)
+- `F`: fast exit (minimum startup delay)

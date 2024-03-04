@@ -28,7 +28,7 @@ DSHOT programming
 |    44   | Decrease acceleration slew rate   |
 |    47   | Reset settings to defaults        |
 
-Commands 40-47 are non-standard hence they must be manually repeated at least 6 times. They beep the new value back (see [`beep`](#beep)). For example:
+Commands 40-47 are non-standard hence they must be repeated at least 6 times in a row in Betaflight CLI. They beep the new value back (see [`beep`](#beep)). For example:
 
 ```
 dshotprog 255 40 40 40 40 40 40  # Select the next timing value

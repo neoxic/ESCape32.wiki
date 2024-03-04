@@ -13,8 +13,8 @@ Screenshots
 
 ![](images/wifilink.png)
 
-Dedicated Wi-Fi Link board
---------------------------
+ESCape32 Wi-Fi Link board
+-------------------------
 
 ![](images/wifilink-board.jpg)
 

@@ -2,13 +2,13 @@ _This page corresponds to the latest firmware revision. Previous versions of thi
 
 #### `arm: 1`
 
-Enable arming (wait for 250ms zero throttle on startup):
+Wait for 250ms zero throttle on startup:
 - `0`: off
 - `1`: on
 
 #### `damp: 1`
 
-Enable damped mode (complementary PWM, active freewheeling):
+Damped mode (complementary PWM, active freewheeling):
 - `0`: off
 - `1`: on
 
@@ -20,7 +20,7 @@ Reversed motor direction:
 
 #### `brushed: 0`
 
-Enable brushed mode:
+Brushed mode:
 - `0`: off
 - `1`: on
 
@@ -206,7 +206,7 @@ Number of motor poles for RPM telemetry [2..100].
 
 #### `prot_temp: 0`
 
-Temperature threshold (˚C) [0 - off, 60..140]. If enabled, maximum power is reduced when the ESC becomes hotter than this temperature. The lowest maximum power is 25% at 15˚C above the theshold.
+Temperature threshold (˚C) [0 - off, 60..140]. If enabled, maximum power is reduced when the ESC becomes hotter than this temperature. The maximum power reduction is 75% (50% during sine startup) at 15˚C above the theshold.
 
 #### `prot_volt: 0`
 
@@ -239,6 +239,14 @@ Sound volume (%) [0..100].
 #### `beacon: 50`
 
 Beacon volume (%) [0..100].
+
+#### `bec: 0`
+
+BEC voltage control (if equipped):
+- `0`: 5.5V
+- `1`: 6.5V
+- `2`: 7.4V
+- `3`: 8.4V
 
 #### `led: 0`
 

@@ -12,5 +12,6 @@ Contents
 * [Wi-Fi Link](WiFiLink)
 * [Tips and tricks](TipsAndTricks)
 * [Reference hardware](ReferenceHardware)
+* [Build options](BuildOptions)
 * [Useful links](UsefulLinks)
 * [Acknowledgments](Acknowledgments)

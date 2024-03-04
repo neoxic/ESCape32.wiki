@@ -1,0 +1,105 @@
+Build options can be used to customize a build while avoiding the need to modify the source code. These options can be added to a new or existing target definition in the corresponding CMakeLists.txt file. Target names that start with an underscore are considered experimental/internal/tentative/unused/etc. They are not included in a release.
+
+
+Bootloader build options
+------------------------
+
+#### `FAST_EXIT`
+
+Force the bootloader to pass control to the firmware as soon as possible. The only way to enter bootloader mode is via a software reset (bootloader probe via CLI).
+
+
+Firmware build options
+----------------------
+
+#### `<PARAM>=X`
+
+Any default configuration value can be overriden using the corresponding uppercase option. For example, `ARM=0` is equivalent to `arm=0` (disable arming).
+
+#### `ANALOG`
+
+Enable direct analog mode. Startup music, arming and digital input including CLI are disabled.
+
+#### `ANALOG_MIN=X`
+
+Minimum analog throttle setpoint (mV).
+
+#### `ANALOG_MAX=X`
+
+Maximum analog throttle setpoint (mV).
+
+#### `ANALOG_PIN=X`
+
+Override analog throttle ADC channel number.
+
+#### `DEAD_TIME=X`
+
+Dead time (clock cycles) [0..1023].
+
+#### `COMP_MAP=X`
+
+Motor phase to comparator input mapping (123, 231, 312, 321, 213, 132).
+
+#### `SENS_MAP=X`
+
+Voltage/current sensor mapping.
+
+#### `LED_MAP=X`
+
+LED pin mapping.
+
+#### `LED_INV`
+
+Treat LED as active low. `LEDx_INV` can be used to invert individual pins.
+
+#### `LED_WS2812`
+
+Enable WS2812 RGB LED.
+
+#### `VOLT_MUL=X`
+
+Voltage sensor multiplier (%).
+
+#### `CURR_MUL=X`
+
+Current sensor multiplier (mA/mV).
+
+#### `SERIAL_BR=X`
+
+Override native serial protocol baud rate.
+
+#### `INVERTED_HIGH`
+
+Enable inverted high gate logic.
+
+#### `PWM_ENABLE`
+
+Enable PWM/EN driver logic.
+
+#### `FULL_DUTY`
+
+Enable 100% duty cycle driver support.
+
+#### `USE_BEC[=X]`
+
+Enable BEC voltage control on pins `X` (SWD pins by default).
+
+#### `USE_HSE=X`
+
+Enable external crystal oscillator running at `X` Mhz (STM32G431).
+
+#### `USE_PB1`
+
+PF0/PB1 pinout selection (STM32G431Cx).
+
+#### `IO_PA2`
+
+PB4/PA2 pinout selection (STM32F051, STM32G071xB, GD32F350).
+
+#### `IO_PA6`
+
+PB4/PA6 pinout selection (STM32G071xN).
+
+#### `IO_AUX`
+
+Enable AUX input.
