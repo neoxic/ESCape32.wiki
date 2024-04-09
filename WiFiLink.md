@@ -6,7 +6,6 @@ Overview
 * Real time configuration and firmware updates.
 * RTTTL music is transparently converted into the internal format.
 * Any device with Wi-Fi and a web browser can be used (only one device can be connected at one time).
-* A signal diode between the RX(+) and TX(-) pins must be installed for one-wire operation.
 
 Screenshots
 -----------

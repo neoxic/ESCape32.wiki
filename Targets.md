@@ -9,9 +9,9 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><th>Bootloader</th>
 	<th>Firmware</th>
 </tr>
-<tr><td rowspan="9" valign="top">STM32F051</td>
-	<td rowspan="6" valign="top">PA2</td>
-	<td rowspan="6" valign="top">BOOT1_PA2</td>
+<tr><td rowspan="11" valign="top">STM32F051</td>
+	<td rowspan="7" valign="top">PA2</td>
+	<td rowspan="7" valign="top">BOOT1_PA2</td>
 	<td valign="top">AIRBOT2</td>
 	<td>
 		Airbot Wraith32 Mini 25A<br>
@@ -19,19 +19,18 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 </tr>
 <tr><td valign="top">DYS1</td>
 	<td>
-		DYS Aria 70A<br>
+		DYS Aria 35A/70A<br>
 	</td>
 </tr>
 <tr><td valign="top">EMAX1</td>
 	<td>
 		EMAX Formula 45A<br>
-		Foxeer Reaper Mini 45A/60A<br>
-		NewBeeDrone Infinity305 4-in-1 45A<br>
+		NewBeeDrone Infinity305 45A 4-in-1<br>
 	</td>
 </tr>
 <tr><td valign="top">FLYCOLOR1</td>
 	<td>
-		Flycolor Francy 20A/30A/40A/50A<br>
+		Flycolor Francy 20A-50A<br>
 	</td>
 </tr>
 <tr><td valign="top">HGLRC1</td>
@@ -40,14 +39,20 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		HGLRC Zeus 60A<br>
 	</td>
 </tr>
+<tr><td valign="top">HOBBYWING1</td>
+	<td>
+		Foxeer Reaper Mini 40A/60A 4-in-1<br>
+		Hobbywing XRotor 40A/60A 4-in-1<br>
+	</td>
+</tr>
 <tr><td valign="top">TMOTOR1</td>
 	<td>
 		Racerstar Tattoo 8A<br>
 		T-Motor F45A<br>
 	</td>
 </tr>
-<tr><td rowspan="3" valign="top">PB4</td>
-	<td rowspan="3" valign="top">BOOT1_PB4</td>
+<tr><td rowspan="4" valign="top">PB4</td>
+	<td rowspan="4" valign="top">BOOT1_PB4</td>
 	<td valign="top">HAKRC1</td>
 	<td>
 		HAKRC 35A<br>
@@ -55,21 +60,29 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 </tr>
 <tr><td valign="top">IFLIGHT1</td>
 	<td>
+		EXUAV Lighting 70A<br>
 		iFlight SucceX 55A<br>
+	</td>
+</tr>
+<tr><td valign="top">RHINO1</td>
+	<td>
+		RhinoESC VE80A<br>
 	</td>
 </tr>
 <tr><td valign="top">TMOTOR2</td>
 	<td>
 		Aikon AK32 35A<br>
-		FlightOne MegaBolt Extreme 4-in-1 50A<br>
+		GEPRC G50A 4-in-1<br>
+		FlightOne MegaBolt Extreme 50A 4-in-1<br>
 		NeutronRC F051<br>
 		Skystars KM-55A<br>
+		Spedix GS 35A<br>
 		T-Motor F35A/F55A<br>
 	</td>
 </tr>
-<tr><td rowspan="9" valign="top">STM32G071</td>
+<tr><td rowspan="11" valign="top">STM32G071</td>
 	<td rowspan="2" valign="top">PA2</td>
-	<td rowspan="2" valign="top">BOOT2_PA2_X</td>
+	<td rowspan="2" valign="top">BOOT2_PA2</td>
 	<td valign="top">ESCAPE1</td>
 	<td>
 		ESCape32 50A<br>
@@ -82,50 +95,79 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 </tr>
 <tr><td rowspan="3" valign="top">PA6</td>
 	<td rowspan="3" valign="top">BOOT2_PA6</td>
-	<td valign="top">AIKON1</td>
+	<td valign="top">IFLIGHT2</td>
 	<td>
-		Aikon AK32Pro 50A<br>
+		iFlight BLITZ E55 55A Single<br>
 	</td>
 </tr>
-<tr><td valign="top">IFLIGHT2</td>
+<tr><td valign="top">IFLIGHT4</td>
 	<td>
-		iFlight BLITZ E55 Single 55A<br>
+		Aikon AK32Pro 50A<br>
+		iFlight BLITZ E55 55A 4-in-1 (G071xN)<br>
 	</td>
 </tr>
 <tr><td valign="top">TMOTOR3</td>
 	<td>
-		T-Motor G071<br>
+		T-Motor F35A Single<br>
+		Zeez 55A 3030 V3 4-in-1<br>
 	</td>
 </tr>
-<tr><td rowspan="4" valign="top">PB4</td>
-	<td rowspan="4" valign="top">BOOT2_PB4</td>
+<tr><td rowspan="6" valign="top">PB4</td>
+	<td rowspan="6" valign="top">BOOT2_PB4</td>
 	<td valign="top">FLYCOLOR2</td>
 	<td>
-		Flycolor Francy 2 20A/30A/40A/50A<br>
+		Flycolor Francy 2 20A-50A<br>
+		Flycolor Raptor 5 20A-50A<br>
 	</td>
 </tr>
 <tr><td valign="top">IFLIGHT3</td>
 	<td>
-		iFlight BLITZ E55 4-in-1 55A<br>
+		iFlight BLITZ E55 55A 4-in-1 (G071xB)<br>
 	</td>
 </tr>
 <tr><td valign="top">NEUTRONRC1</td>
 	<td>
-		NeutronRC G071 Single 70A<br>
+		NeutronRC G071 70A Single<br>
 	</td>
 </tr>
 <tr><td valign="top">NEUTRONRC3</td>
 	<td>
-		NeutronRC G071 4-in-1 50A<br>
+		Flycolor Trinx G20 60A 4-in-1<br>
+		NeutronRC G071 50A 4-in-1<br>
+		T-Motor F35A 4-in-1<br>
+		T-Motor Velox V2 45A 4-in-1<br>
 	</td>
 </tr>
-<tr><td rowspan="5" valign="top">AT32F421</td>
-	<td rowspan="5" valign="top">PA2</td>
-	<td rowspan="4" valign="top">BOOT3_PA2</td>
+<tr><td valign="top">SEQURE1</td>
+	<td>
+		Sequre SQESC 2670<br>
+	</td>
+</tr>
+<tr><td valign="top">SEQURE2</td>
+	<td>
+		Sequre SQESC 28120/12100/12200<br>
+	</td>
+</tr>
+<tr><td rowspan="1" valign="top">STM32G431</td>
+	<td rowspan="1" valign="top">PA2</td>
+	<td rowspan="1" valign="top">BOOT4_PA2</td>
+	<td valign="top">PHOTONDRIVE1</td>
+	<td>
+		PhotonDrive ESC-A-150<br>
+	</td>
+</tr>
+<tr><td rowspan="7" valign="top">AT32F421</td>
+	<td rowspan="7" valign="top">PA2</td>
+	<td rowspan="6" valign="top">BOOT3_PA2</td>
 	<td valign="top">AIRBOT1</td>
 	<td>
 		Airbot Wraith32 V2.2 35A<br>
 		Holybro Tekko32 F4 45A<br>
+	</td>
+</tr>
+<tr><td valign="top">ESCAPE3</td>
+	<td>
+		ESCape32 Mini 25A<br>
 	</td>
 </tr>
 <tr><td valign="top">HAKRC2</td>
@@ -133,40 +175,54 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		HAKRC 35A (converted to PA2)<br>
 	</td>
 </tr>
-<tr><td valign="top">NEUTRONRC2</td>
+<tr><td valign="top">HOBBYWING2</td>
 	<td>
-		NeutronRC 4-in-1 45A<br>
+		Foxeer Reaper F4 Mini 45A/60A 4-in-1<br>
+		Hobbywing XRotor G2 45A/65A 4-in-1<br>
 	</td>
 </tr>
-<tr><td valign="top">NEUTRONRC4</td>
+<tr><td valign="top">NEUTRONRC2</td>
+	<td>
+		NeutronRC 45A 4-in-1<br>
+	</td>
+</tr>
+<tr><td valign="top">NEUTRONRC4 (!)</td>
 	<td>
 		NeutronRC AIO Mini 12A<br>
 	</td>
 </tr>
-<tr><td rowspan="1" valign="top">BOOT3_PA2_X</td>
-	<td valign="top">ESCAPE3</td>
+<tr><td rowspan="1" valign="top">BOOT3_PA2_AF</td>
+	<td valign="top">AART1</td>
 	<td>
-		ESCape32 Mini 25A<br>
+		AART Remora1 eCom<br>
 	</td>
 </tr>
-<tr><td rowspan="1" valign="top">GD32E230</td>
-	<td rowspan="1" valign="top">PA2</td>
-	<td rowspan="1" valign="top">BOOT1_PA2</td>
-	<td valign="top">SKYSTARS1</td>
+<tr><td rowspan="2" valign="top">GD32E230</td>
+	<td rowspan="2" valign="top">PA2</td>
+	<td rowspan="2" valign="top">BOOT1_PA2</td>
+	<td valign="top">HHOBBIES1</td>
 	<td>
-		Skystars Talon32 40A (converted to PA2)
+		Holmes Hobbies Crawlmaster Mini V3.1<br>
 	</td>
 </tr>
-<tr><td rowspan="1" valign="top">GD32F350</td>
-	<td rowspan="1" valign="top">PB4</td>
-	<td rowspan="1" valign="top">BOOT1_PB4</td>
-	<td valign="top">LUMENIER1</td>
+<tr><td valign="top">SKYSTARS1</td>
 	<td>
-		Lumenier Razor Pro F3 45A
+		Skystars Talon32 40A (converted to PA2)<br>
+	</td>
+</tr>
+<tr><td rowspan="2" valign="top">GD32F350</td>
+	<td rowspan="2" valign="top">PB4</td>
+	<td rowspan="2" valign="top">BOOT1_PB4</td>
+	<td valign="top">HOLYBRO1</td>
+	<td>
+		Holybro Tekko32 F3 35A<br>
+	</td>
+</tr>
+<tr><td valign="top">LUMENIER1</td>
+	<td>
+		Lumenier Razor Pro F3 45A<br>
 	</td>
 </tr>
 </table>
 
-Bootloader suffix notation:
-- `X`: extended (capable of two-wire communication via PA15:RX and PA2:TX)
-- `F`: fast exit (minimum startup delay)
+(!) Inverted gate logic.

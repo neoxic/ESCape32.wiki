@@ -1,8 +1,11 @@
 Lots of thanks go to the following people and companies for their kind support and feedback:
 
-Damian Kołakowski - testing<br>
-Airbot - hardware donation, testing<br>
-NeutronRC - multiple hardware donations, testing<br>
-muddauber7 - testing<br>
-Black Widow RC - multiple donations<br>
-Big Kid Tiny Truck RC - multiple donations<br>
+Damian Kołakowski _(testing)_<br>
+Airbot _(hardware)_<br>
+NeutronRC _(hardware, testing)_<br>
+muddauber7 _(testing)_<br>
+Black Widow RC _(donations)_<br>
+Big Kid Tiny Truck RC _(donations)_<br>
+Holmes Hobbies _(hardware)_<br>
+Sequre _(donations, hardware)_<br>
+Brennan Gerjarusak _(testing, hardware)_<br>

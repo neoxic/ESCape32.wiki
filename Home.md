@@ -3,7 +3,7 @@ Welcome to the ESCape32 Wiki!
 
 Just want to get started? See the [Installation](Installation) page.
 
-For information on tweaking, refer to the [Configuration](Configuration) and [Settings](Settings) pages.
+For information on tweaking, refer to the [Configuration](Configuration), [Settings](Settings), and [Tips and Tricks](TipsAndTricks) pages.
 
 Quick demo:
 https://www.youtube.com/watch?v=b5pWWHEmm2A

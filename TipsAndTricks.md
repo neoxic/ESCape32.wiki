@@ -1,15 +1,15 @@
 Tuning for rock crawlers
 ------------------------
 
-Sine startup mode is designed for use in crawlers. In this mode, all three phases are energized using sinusoidal commutation. Since BEMF sensing is not available in this mode, there is no way to determine a rotor's position unlike in trapezoidal 6-step commutation (trap mode), hence throttle controls rotation speed rather than duty cycle. When travelling from sinusoidal to 6-step commutation and back, certain conditions (battery power rating, motor KV, load, etc.) may lead to an edgy transition that needs to be balanced out. The following general approach can be used for tuning:
+Sine startup mode is designed for use in crawlers. In this mode, all three phases are energized using sinusoidal commutation. Since BEMF sensing is not available in this mode, there is no way to determine a rotor's position unlike in trapezoidal 6-step commutation (trap mode), hence throttle controls rotation speed rather than duty cycle. The following general approach can be used for tuning:
 
 * Reset settings to defaults.
 * Enable bidirectional throttle by setting `throt_mode` to 1 (forward/reverse).
 * Make sure the motor runs well in trap mode. You may need to adjust motor PWM frequency and/or other settings in some corner cases.
-* Enable sine startup mode using `sine_range`.
+* Enable sine startup mode via `sine_range`.
 * Set desired power level using `sine_power`. ___Use caution because higher values may lead to overheating.___
-* The `duty_min` setting can be used to smooth out transition between sine startup and normal drive.
-* Should `duty_min` exceed `duty_spup` in some rare cases, the latter has to be set to the same value as the former.
+* Increase the stall protection ERPM threshold using `prot_stall` until the motor gets a sufficient power boost for smooth transition between sine startup and trap mode. This value should not be too high (2200-2800 in most cases) to keep `sine_power` low without losing step.
+* Optionally, enable temperature protection by setting `prot_temp` to 80 or so.
 * Set drag brake using `duty_drag` if needed.
 
 
@@ -20,6 +20,13 @@ Proportional brake mode is designed for use in RC cars. In this mode, proportion
 
 * Reset settings to defaults.
 * Enable proportional brake mode by setting `throt_mode` to 2 (forward/brake/reverse).
+* Disable damped mode (complementary PWM) to allow the motor to coast while running.
+
+
+Tuning for inertial load
+------------------------
+
+In cases when a motor drives an inertial load (a propeller or a flywheel), it may be necessary to limit maximum power at lower RPM during a full throttle punch in order to avoid desyncing or even frying the motor/ESC due to oversaturation of the coils. The `duty_ramp` parameter (maximum duty cycle ramp) enables maximum power limit to linearly change from `duty_spup` (at zero RPM) to 100% (at `duty_ramp` kERPM) depending on RPM. The `duty_rate` parameter (duty cycle slew rate) is used to control the speed of power change (higher values bring more agility).
 
 
 Migrating from AM32
@@ -29,11 +36,15 @@ Migrating from AM32
 * Flash the corresponding bootloader installer using __AM32 ESC Config Tool__ or [ESC-Configurator](https://esc-configurator.com):
 	+ [INSTALL_BOOT1_PA2-rev2.bin](files/INSTALL_BOOT1_PA2-rev2.bin)
 	+ [INSTALL_BOOT1_PB4-rev2.bin](files/INSTALL_BOOT1_PB4-rev2.bin)
+	+ [INSTALL_BOOT2_PA2-rev2.bin](files/INSTALL_BOOT2_PA2-rev2.bin)
 	+ [INSTALL_BOOT2_PA6-rev2.bin](files/INSTALL_BOOT2_PA6-rev2.bin)
 	+ [INSTALL_BOOT2_PB4-rev2.bin](files/INSTALL_BOOT2_PB4-rev2.bin)
 	+ [INSTALL_BOOT3_PA2-rev2.bin](files/INSTALL_BOOT3_PA2-rev2.bin)
+	+ [INSTALL_BOOT4_PA2-rev2.bin](files/INSTALL_BOOT4_PA2-rev2.bin)
 * Disconnect the signal line and power cycle the ESC. __(IMPORTANT!!!)__
-* Proceed to [firmware update](#firmware-update).
+* Proceed to firmware update.
+
+_Note: This method will not work on some MCUs with read-out protection enabled._
 
 
 Firmware update

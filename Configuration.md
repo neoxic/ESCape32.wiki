@@ -1,4 +1,4 @@
-_This page corresponds to the latest firmware revision. Previous versions of this page can be found [here](Configuration/_history)._
+_This page corresponds to the latest firmware revision. Previous versions can be found [here](Configuration/_history)._
 
 ESCape32 Wi-Fi Link
 -------------------
@@ -24,8 +24,8 @@ DSHOT programming
 |    40   | Select motor timing               |
 |    41   | Select PWM frequency              |
 |    42   | Select maximum duty cycle ramp    |
-|    43   | Increase acceleration slew rate   |
-|    44   | Decrease acceleration slew rate   |
+|    43   | Increase duty cycle slew rate     |
+|    44   | Decrease duty cycle slew rate     |
 |    47   | Reset settings to defaults        |
 
 Commands 40-47 are non-standard hence they must be repeated at least 6 times in a row in Betaflight CLI. They beep the new value back (see [`beep`](#beep)). For example:
@@ -35,27 +35,40 @@ dshotprog 255 40 40 40 40 40 40  # Select the next timing value
 dshotprog 255 12  # Save settings
 ```
 
+__Command 40__ (select motor timing) selects the next value that corresponds to the following settings:
+
+| # | Value   |
+|---|---------|
+| 1 | 15˚     |
+| 2 | 16.875˚ |
+| 3 | 18.75˚  |
+| 4 | 20.625˚ |
+| 5 | 22.5˚   |
+| 6 | 24.375˚ |
+| 7 | 26.25˚  |
+| 8 | 28.125˚ |
+
 __Command 41__ (select PWM frequency) selects the next value that corresponds to the following settings:
 
-| # | `freq_min` | `freq_max` |
-|---|-----------:|-----------:|
-| 1 |         24 |         48 |
-| 2 |         28 |         56 |
-| 3 |         32 |         64 |
-| 4 |         36 |         72 |
-| 5 |         40 |         80 |
-| 6 |         44 |         88 |
-| 7 |         48 |         96 |
+| # | Min/Max   |
+|---|-----------|
+| 1 | 24/48 kHz |
+| 2 | 28/56 kHz |
+| 3 | 32/64 kHz |
+| 4 | 36/72 kHz |
+| 5 | 40/80 kHz |
+| 6 | 44/88 kHz |
+| 7 | 48/96 kHz |
 
 __Command 42__ (select maximum duty cycle ramp) selects the next value from [0..10] range that sets `duty_ramp` in tens of kERPM, i.e. the value of 5 (five beeps) translates to `set duty_ramp 50` and so on.
 
-__Commands 43/44__ (increase/decrease acceleration slew rate) select the `duty_rate` value in steps of 1 (1..10) or 5 (10..100).
+__Commands 43/44__ (increase/decrease duty cycle slew rate) select the `duty_rate` value in steps of 1 (1..10) or 5 (10..100).
 
 
 CLI (command line interface)
 ----------------------------
 
-The firmware features a UNIX-style console (no echo, LF as EOL) on the signal line at 38400 baud 8N1 using a USB-TTL adapter. Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one-wire __two-way__ connection with the ESC (except for boards with AUX input):
+The firmware features a UNIX-style console (no echo, LF as EOL) on the signal line at 38400 baud 8N1 using a USB-TTL adapter. Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one-wire __two-way__ connection with the ESC:
 
 ![](images/onewire.png)
 

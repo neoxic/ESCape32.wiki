@@ -20,15 +20,7 @@ Any default configuration value can be overriden using the corresponding upperca
 
 Enable direct analog mode. Startup music, arming and digital input including CLI are disabled.
 
-#### `ANALOG_MIN=X`
-
-Minimum analog throttle setpoint (mV).
-
-#### `ANALOG_MAX=X`
-
-Maximum analog throttle setpoint (mV).
-
-#### `ANALOG_PIN=X`
+#### `ANALOG_CHAN=X`
 
 Override analog throttle ADC channel number.
 
@@ -38,11 +30,15 @@ Dead time (clock cycles) [0..1023].
 
 #### `COMP_MAP=X`
 
-Motor phase to comparator input mapping (123, 231, 312, 321, 213, 132).
+Motor phase to comparator input pin mapping (123, 231, 312, 321, 213, 132).
 
 #### `SENS_MAP=X`
 
-Voltage/current sensor mapping.
+Voltage/current sensor pin mapping.
+
+#### `BEC_MAP[=X]`
+
+BEC voltage control pin mapping (SWD pins by default).
 
 #### `LED_MAP=X`
 
@@ -80,10 +76,6 @@ Enable PWM/EN driver logic.
 
 Enable 100% duty cycle driver support.
 
-#### `USE_BEC[=X]`
-
-Enable BEC voltage control on pins `X` (SWD pins by default).
-
 #### `USE_HSE=X`
 
 Enable external crystal oscillator running at `X` Mhz (STM32G431).
@@ -102,4 +94,4 @@ PB4/PA6 pinout selection (STM32G071xN).
 
 #### `IO_AUX`
 
-Enable AUX input.
+Enable two-wire CLI via PA15:RX and PA2:TX.

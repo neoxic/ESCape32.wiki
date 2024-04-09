@@ -8,8 +8,8 @@ General steps
 
 ___Tips:___
 
-1. For AM32 ESCs, it is possible to install the bootloader via regular firmware update. See [Tips and Tricks](TipsAndTricks#migrating-from-am32) for details.
-2. [ESCape32 Wi-Fi Link](WiFiLink) can be used for flashing the firmware.
+1. For AM32 ESCs, it is possible to install the bootloader via regular firmware update. Click [here](TipsAndTricks#migrating-from-am32) for details.
+2. [ESCape32 Wi-Fi Link](WiFiLink) can be used instead of a USB-TTL adapter for flashing the firmware.
 
 
 Step-by-step tutorial
@@ -64,7 +64,7 @@ Plug in the USB-TTL adapter and determine its COM port number:
 
 ![](images/step4.jpg)
 
-Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one-wire __two-way__ connection with the ESC (except for boards with AUX input):
+Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one-wire __two-way__ connection with the ESC:
 
 ![](images/onewire.png)
 

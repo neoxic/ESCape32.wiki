@@ -4,7 +4,6 @@ Typical pinouts
 | Pin           | STM32F051 | STM32G071 | STM32G431 | AT32F421 | GD32E230 | GD32F350 |
 |---------------|-----------|-----------|-----------|----------|----------|----------|
 | Signal line   | PA2       | PA2       | PA2       | PA2      | PA2      | PA2      |
-| AUX input (*) | PA15      | PA15      | PA15      | PA15     | PA15     | PA15     |
 | Telemetry     | PB6       | PB6       | PB6       | PB6      | PB6      | PB6      |
 | WS2812 LED    | (-)       | PB8       | PB8       | PB7      | (-)      | (-)      |
 | High gate A   | PA8       | PA8       | PA8       | PA8      | PA8      | PA8      |
@@ -20,11 +19,9 @@ Typical pinouts
 | Voltage sense | PA6       | PA6       | PA6       | PA6      | PA6      | PA6      |
 | Current sense | PA3       | PA4       | PF1       | PA3      | PA3      | PA3      |
 
-(*) PA15 can be used as RX and PA2 as TX for two-wire connection to bootloader/CLI (enabled via `IO_AUX`).
-
 (-) Currently not implemented.
 
-Pin swap is possible between the feedback A/B/C pins. Voltage/current sense is optional. Analog LEDs are supported on pins PB3/PB5/PB7/PB8 (or any other GPIO pins). Most legacy BlHeli32 pinouts are supported, but not recommended for new designs.
+Pin swap is possible between the feedback pins. Voltage/current sense is optional. Most legacy BlHeli32 pinouts are supported, but not recommended for new designs.
 
 
 Typical schematics

@@ -1,4 +1,4 @@
-_This page corresponds to the latest firmware revision. Previous versions of this page can be found [here](Settings/_history)._
+_This page corresponds to the latest firmware revision. Previous versions can be found [here](Settings/_history)._
 
 #### `arm: 1`
 
@@ -24,15 +24,15 @@ Brushed mode:
 - `0`: off
 - `1`: on
 
-In this mode, the ESC can be used with brushed motors connected to phases A and B (or C and B). The following settings have no effect: `timing`, `sine_range`, `sine_power`, `freq_max`, `duty_spup`.
+In this mode, the ESC can be used with brushed motors connected to phases A and B (or C and B). The following settings have no effect: `timing`, `sine_range`, `sine_power`, `freq_max`, `duty_spup`, `prot_stall`.
 
-#### `timing: 4`
+#### `timing: 16`
 
-Motor timing (3.75*X degrees) [1..7].
+Motor timing (15˚/16) [1..31].
 
 #### `sine_range: 0`
 
-Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode (crawler mode). Additionally, increasing `duty_min` a notch can help smooth out transition between sine startup and normal drive. Damped mode must be enabled (the default) before sine startup mode can be activated.
+Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode (crawler mode). Damped mode must be enabled (the default) before sine startup mode can be activated. Stall protection can be used for seamless transition between sine startup and normal drive.
 
 #### `sine_power: 8`
 
@@ -54,17 +54,17 @@ Minimum duty cycle (%) [1..100]. This value sets power level at minimum throttle
 
 Maximum duty cycle (%) [1..100]. This value sets power level at maximum throttle.
 
-#### `duty_spup: 10`
+#### `duty_spup: 15`
 
-Maximum duty cycle during spin-up (%) [1..50]. Higher values give more power to the motor until the first sync'ed revolution, yet may increase the risk of overheating should the motor get jammed during a full throttle punch. ___Do not exceed the default value unless you know what you are doing.___
+Maximum duty cycle during spin-up (%) [1..100]. Higher values give more power to the motor until the first sync'ed revolution, yet may increase the risk of overheating and frying things should the motor get jammed during a full throttle punch. ___Do not exceed the default value unless you know what you are doing!!!___
 
 #### `duty_ramp: 0`
 
-Maximum duty cycle ramp (kERPM) [0..100]. This value enables maximum power limiting between `duty_spup` and 100% based on RPM. It is most useful for taming a throttle punch at lower RPM.
+Maximum duty cycle ramp (kERPM) [0..100]. This value enables maximum power limit to linearly change from `duty_spup` (at zero RPM) to 100% (at `duty_ramp` kERPM) depending on RPM. It is most useful for taming a full throttle punch at lower RPM.
 
 #### `duty_rate: 25`
 
-Acceleration slew rate (0.1*X %/ms) [1..100]. This value controls the speed of power increase during acceleration. Should the motor stutter on a full throttle punch, try decreasing this value. Alternatively, you can try increasing `timing` albeit at the cost of efficiency and torque.
+Duty cycle slew rate (0.1%/ms) [1..100]. This value controls the speed of power change. Should the motor stutter on a full throttle punch, try decreasing this value or enable `duty_ramp` instead if higher values are required for maximum agility. Alternatively, you can try increasing `timing` albeit at the cost of efficiency and torque.
 
 #### `duty_drag: 0`
 
@@ -79,7 +79,7 @@ Throttle mode:
 
 #### `throt_set: 0`
 
-Preset throttle (%) [0..100]. This value also serves as minimum throttle in analog mode. Arming must be disabled before a non-zero value can be set. For example:
+Preset throttle (%) [0..100]. This value also serves as power level at minimum throttle in analog mode. Arming must be disabled before a non-zero value can be set. For example:
 
 ```
 set arm 0
@@ -107,6 +107,14 @@ Middle throttle setpoint (µs).
 
 Maximum throttle setpoint (µs).
 
+#### `analog_min: 100`
+
+Minimum analog throttle setpoint (mV).
+
+#### `analog_max: 3200`
+
+Maximum analog throttle setpoint (mV).
+
 #### `input_mode: 0`
 
 Input mode:
@@ -121,8 +129,8 @@ Analog mode:
 
 * Available on ESCs with PA2/PA6 input pin.
 * Throttle is unidirectional.
-* Minimum throttle is 0.1V (anything below is zero throttle).
-* Maximum throttle is 3.2V and above.
+* Minimum throttle is `analog_min` (anything below is zero throttle).
+* Maximum throttle is `analog_max` and above.
 
 Serial mode:
 
@@ -133,7 +141,7 @@ Serial mode:
 	- Byte0: descriptor
 		- Low nibble: value type
 			- `0x0`: none
-			- `0x1`: throttle [-2000...2000]
+			- `0x1`: throttle [-2000..2000]
 			- `0x2`: reversed motor direction [0..1]
 			- `0x3`: drag brake amount [0..100]
 			- `0x4`: LED on/off bits [0..15]
@@ -204,9 +212,13 @@ Telemetry physical ID [0 - off, 1..3 - iBUS, 1..28 - S.Port, 1..4 - SBUS2].
 
 Number of motor poles for RPM telemetry [2..100].
 
+#### `prot_stall: 0`
+
+Stall protection (ERPM) [0 - off, 1800..3200]. If enabled, up to 8% power boost is applied to prevent the motor from slowing down below the threshold. This value also overrides the default maximum RPM in sine startup mode (2300 ERPM).
+
 #### `prot_temp: 0`
 
-Temperature threshold (˚C) [0 - off, 60..140]. If enabled, maximum power is reduced when the ESC becomes hotter than this temperature. The maximum power reduction is 75% (50% during sine startup) at 15˚C above the theshold.
+Temperature threshold (˚C) [0 - off, 60..140]. If enabled, maximum power is reduced when the MCU becomes hotter than this temperature. The maximum power reduction is 75% (50% during sine startup) at 15˚C above the theshold.
 
 #### `prot_volt: 0`
 
