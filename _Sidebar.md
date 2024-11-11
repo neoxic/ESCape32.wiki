@@ -4,7 +4,6 @@
 Contents
 --------
 
-* [Introduction](Introduction)
 * [Targets](Targets)
 * [Installation](Installation)
 * [Configuration](Configuration)
@@ -13,5 +12,6 @@ Contents
 * [Tips and Tricks](TipsAndTricks)
 * [Reference Hardware](ReferenceHardware)
 * [Build Options](BuildOptions)
+* [Serial Protocol](SerialProtocol)
 * [Useful Links](UsefulLinks)
 * [Acknowledgments](Acknowledgments)

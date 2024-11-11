@@ -7,9 +7,9 @@ Sine startup mode is designed for use in crawlers. In this mode, all three phase
 * Enable bidirectional throttle by setting `throt_mode` to 1 (forward/reverse).
 * Make sure the motor runs well in trap mode. You may need to adjust motor PWM frequency and/or other settings in some corner cases.
 * Enable sine startup mode via `sine_range`.
-* Set desired power level using `sine_power`. ___Use caution because higher values may lead to overheating.___
+* Set desired power level using `sine_power`. ___Use caution because high values may lead to overheating.___
 * Increase the stall protection ERPM threshold using `prot_stall` until the motor gets a sufficient power boost for smooth transition between sine startup and trap mode. This value should not be too high (2200-2800 in most cases) to keep `sine_power` low without losing step.
-* Optionally, enable temperature protection by setting `prot_temp` to 80 or so.
+* Enable temperature protection by setting `prot_temp` to 80˚C or so. __(IMPORTANT!!!)__
 * Set drag brake using `duty_drag` if needed.
 
 
@@ -19,7 +19,7 @@ Tuning for RC cars
 Proportional brake mode is designed for use in RC cars. In this mode, proportional motor brake is engaged the first time throttle goes into reverse. General steps:
 
 * Reset settings to defaults.
-* Enable proportional brake mode by setting `throt_mode` to 2 (forward/brake/reverse).
+* Enable proportional brake mode by setting `throt_mode` to 2 (forward/brake/reverse) or 3 (forward/brake).
 * Disable damped mode (complementary PWM) to allow the motor to coast while running.
 
 
@@ -34,13 +34,13 @@ Migrating from AM32
 
 * See [Targets](Targets) to determine the target names for your ESC and download the latest release [here](https://github.com/neoxic/ESCape32/releases).
 * Flash the corresponding bootloader installer using __AM32 ESC Config Tool__ or [ESC-Configurator](https://esc-configurator.com):
-	+ [INSTALL_BOOT1_PA2-rev2.bin](files/INSTALL_BOOT1_PA2-rev2.bin)
-	+ [INSTALL_BOOT1_PB4-rev2.bin](files/INSTALL_BOOT1_PB4-rev2.bin)
-	+ [INSTALL_BOOT2_PA2-rev2.bin](files/INSTALL_BOOT2_PA2-rev2.bin)
-	+ [INSTALL_BOOT2_PA6-rev2.bin](files/INSTALL_BOOT2_PA6-rev2.bin)
-	+ [INSTALL_BOOT2_PB4-rev2.bin](files/INSTALL_BOOT2_PB4-rev2.bin)
-	+ [INSTALL_BOOT3_PA2-rev2.bin](files/INSTALL_BOOT3_PA2-rev2.bin)
-	+ [INSTALL_BOOT4_PA2-rev2.bin](files/INSTALL_BOOT4_PA2-rev2.bin)
+	+ [INSTALL_BOOT1_PA2-rev3.bin](files/INSTALL_BOOT1_PA2-rev3.bin)
+	+ [INSTALL_BOOT1_PB4-rev3.bin](files/INSTALL_BOOT1_PB4-rev3.bin)
+	+ [INSTALL_BOOT2_PA2-rev3.bin](files/INSTALL_BOOT2_PA2-rev3.bin)
+	+ [INSTALL_BOOT2_PA6-rev3.bin](files/INSTALL_BOOT2_PA6-rev3.bin)
+	+ [INSTALL_BOOT2_PB4-rev3.bin](files/INSTALL_BOOT2_PB4-rev3.bin)
+	+ [INSTALL_BOOT3_PA2-rev3.bin](files/INSTALL_BOOT3_PA2-rev3.bin)
+	+ [INSTALL_BOOT4_PA2-rev3.bin](files/INSTALL_BOOT4_PA2-rev3.bin)
 * Disconnect the signal line and power cycle the ESC. __(IMPORTANT!!!)__
 * Proceed to firmware update.
 

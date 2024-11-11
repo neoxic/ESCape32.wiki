@@ -16,7 +16,7 @@ Typical pinouts
 | Feedback B    | PA4       | PA3       | PA4       | PA4      | PA4      | PA4      |
 | Feedback C    | PA5       | PB4       | PA5       | PA5      | PA5      | PA5      |
 | Feedback ref  | PA1       | PA0+PB7   | PA1+PA3   | PA1      | PA1      | PA1      |
-| Voltage sense | PA6       | PA6       | PA6       | PA6      | PA6      | PA6      |
+| Voltage sense | PA6       | PA5       | PA6       | PA6      | PA6      | PA6      |
 | Current sense | PA3       | PA4       | PF1       | PA3      | PA3      | PA3      |
 
 (-) Currently not implemented.

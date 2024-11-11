@@ -9,3 +9,6 @@ Big Kid Tiny Truck RC _(donations)_<br>
 Holmes Hobbies _(hardware)_<br>
 Sequre _(donations, hardware)_<br>
 Brennan Gerjarusak _(testing, hardware)_<br>
+GEPRC _(hardware)_<br>
+LYI _(hardware)_<br>
+Injora _(hardware)_<br>

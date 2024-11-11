@@ -12,6 +12,26 @@ Screenshots
 
 ![](images/wifilink.png)
 
+Installation
+------------
+
+* Download the latest pre-built combined image [here](https://github.com/neoxic/ESCape32-WiFi-Link/releases).
+* Flash the image at offset 0x0 using the [ESP Flash Tool](https://www.espressif.com/en/support/download/other-tools) or any DFU utility, e.g. dfu-util.
+
+ESP Flash Tool step-by-step instructions:
+
+1) Select _ChipType_.
+2) Select _LoadMode_ (USB).
+
+	![](images/wifilink-update1.png)
+
+3) Select and check the downloaded image.
+4) Set offset to 0.
+5) Select the corresponding COM port.
+6) Click _Start_.
+
+	![](images/wifilink-update2.png)
+
 ESCape32 Wi-Fi Link board
 -------------------------
 

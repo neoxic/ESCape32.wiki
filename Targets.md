@@ -74,15 +74,14 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		Aikon AK32 35A<br>
 		GEPRC G50A 4-in-1<br>
 		FlightOne MegaBolt Extreme 50A 4-in-1<br>
-		NeutronRC F051<br>
 		Skystars KM-55A<br>
 		Spedix GS 35A<br>
 		T-Motor F35A/F55A<br>
 	</td>
 </tr>
-<tr><td rowspan="11" valign="top">STM32G071</td>
-	<td rowspan="2" valign="top">PA2</td>
-	<td rowspan="2" valign="top">BOOT2_PA2</td>
+<tr><td rowspan="12" valign="top">STM32G071</td>
+	<td rowspan="3" valign="top">PA2</td>
+	<td rowspan="3" valign="top">BOOT2_PA2</td>
 	<td valign="top">ESCAPE1</td>
 	<td>
 		ESCape32 50A<br>
@@ -91,6 +90,11 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><td valign="top">ESCAPE2</td>
 	<td>
 		ESCape32 Mini 25A<br>
+	</td>
+</tr>
+<tr><td valign="top">ESCAPE4</td>
+	<td>
+		ESCape32 55A<br>
 	</td>
 </tr>
 <tr><td rowspan="3" valign="top">PA6</td>
@@ -125,27 +129,28 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		iFlight BLITZ E55 55A 4-in-1 (G071xB)<br>
 	</td>
 </tr>
-<tr><td valign="top">NEUTRONRC1</td>
+<tr><td valign="top">HAKRC3</td>
 	<td>
-		NeutronRC G071 70A Single<br>
-	</td>
-</tr>
-<tr><td valign="top">NEUTRONRC3</td>
-	<td>
-		Flycolor Trinx G20 60A 4-in-1<br>
-		NeutronRC G071 50A 4-in-1<br>
-		T-Motor F35A 4-in-1<br>
-		T-Motor Velox V2 45A 4-in-1<br>
+		HAKRC 7133 50A<br>
 	</td>
 </tr>
 <tr><td valign="top">SEQURE1</td>
 	<td>
+		NeutronRC Lighting 70A<br>
 		Sequre SQESC 2670<br>
 	</td>
 </tr>
 <tr><td valign="top">SEQURE2</td>
 	<td>
 		Sequre SQESC 28120/12100/12200<br>
+	</td>
+</tr>
+<tr><td valign="top">TMOTOR4</td>
+	<td>
+		Flycolor Trinx G20 60A 4-in-1<br>
+		NeutronRC 50A 4-in-1<br>
+		T-Motor F35A 4-in-1<br>
+		T-Motor Velox V2 45A 4-in-1<br>
 	</td>
 </tr>
 <tr><td rowspan="1" valign="top">STM32G431</td>
@@ -156,9 +161,9 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		PhotonDrive ESC-A-150<br>
 	</td>
 </tr>
-<tr><td rowspan="7" valign="top">AT32F421</td>
-	<td rowspan="7" valign="top">PA2</td>
-	<td rowspan="6" valign="top">BOOT3_PA2</td>
+<tr><td rowspan="10" valign="top">AT32F421</td>
+	<td rowspan="10" valign="top">PA2</td>
+	<td rowspan="9" valign="top">BOOT3_PA2</td>
 	<td valign="top">AIRBOT1</td>
 	<td>
 		Airbot Wraith32 V2.2 35A<br>
@@ -168,6 +173,11 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><td valign="top">ESCAPE3</td>
 	<td>
 		ESCape32 Mini 25A<br>
+	</td>
+</tr>
+<tr><td valign="top">GEPRC1</td>
+	<td>
+		GEPRC Taker H60 V2 60A 4-in-1<br>
 	</td>
 </tr>
 <tr><td valign="top">HAKRC2</td>
@@ -181,12 +191,22 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		Hobbywing XRotor G2 45A/65A 4-in-1<br>
 	</td>
 </tr>
-<tr><td valign="top">NEUTRONRC2</td>
+<tr><td valign="top">INJORA1</td>
+	<td>
+		INJORA 10BL80<br>
+	</td>
+</tr>
+<tr><td valign="top">LYI1</td>
+	<td>
+		LYI32 Racing 60A 4-in-1<br>
+	</td>
+</tr>
+<tr><td valign="top">NEUTRON1</td>
 	<td>
 		NeutronRC 45A 4-in-1<br>
 	</td>
 </tr>
-<tr><td valign="top">NEUTRONRC4 (!)</td>
+<tr><td valign="top">NEUTRON2 (!)</td>
 	<td>
 		NeutronRC AIO Mini 12A<br>
 	</td>

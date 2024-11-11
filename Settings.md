@@ -24,7 +24,7 @@ Brushed mode:
 - `0`: off
 - `1`: on
 
-In this mode, the ESC can be used with brushed motors connected to phases A and B (or C and B). The following settings have no effect: `timing`, `sine_range`, `sine_power`, `freq_max`, `duty_spup`, `prot_stall`.
+In this mode, the ESC can be used with brushed motors connected to phases A and B (or C and B). The following settings have no effect: `timing`, `sine_range`, `sine_power`, `freq_min`, `duty_spup`, `duty_ramp`, `duty_lock`, `prot_stall`.
 
 #### `timing: 16`
 
@@ -32,11 +32,11 @@ Motor timing (15˚/16) [1..31].
 
 #### `sine_range: 0`
 
-Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode (crawler mode). Damped mode must be enabled (the default) before sine startup mode can be activated. Stall protection can be used for seamless transition between sine startup and normal drive.
+Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode (crawler mode). Damped mode must be enabled before this setting can be activated. Stall protection can be used for seamless transition between sine startup and normal drive.
 
 #### `sine_power: 8`
 
-Sine startup power (%) [1..15]. ___Use caution because higher values may lead to overheating.___
+Sine startup power (%) [1..15]. ___Use caution because high values may lead to overheating.___
 
 #### `freq_min: 24`
 
@@ -62,20 +62,31 @@ Maximum duty cycle during spin-up (%) [1..100]. Higher values give more power to
 
 Maximum duty cycle ramp (kERPM) [0..100]. This value enables maximum power limit to linearly change from `duty_spup` (at zero RPM) to 100% (at `duty_ramp` kERPM) depending on RPM. It is most useful for taming a full throttle punch at lower RPM.
 
-#### `duty_rate: 25`
+#### `duty_rate: 30`
 
 Duty cycle slew rate (0.1%/ms) [1..100]. This value controls the speed of power change. Should the motor stutter on a full throttle punch, try decreasing this value or enable `duty_ramp` instead if higher values are required for maximum agility. Alternatively, you can try increasing `timing` albeit at the cost of efficiency and torque.
 
 #### `duty_drag: 0`
 
-Drag brake amount when the motor is stopped (%) [0..100]. This value is also a starting brake amount in proportional brake mode (RC car mode).
+Drag brake amount when the motor is stopped (%) [0..100]. This value is also a starting brake amount in proportional brake mode.
+
+#### `duty_lock: 0`
+
+Active drag brake:
+- `0`: off
+- `1`: on
+
+Damped mode must be enabled before this setting can be activated. Active drag brake amount is defined by `duty_drag`. ___Use caution because high values may lead to overheating.___
 
 #### `throt_mode: 0`
 
 Throttle mode:
 - `0`: forward
 - `1`: forward/reverse
-- `2`: forward/brake/reverse (proportional brake mode)
+- `2`: forward/brake/reverse
+- `3`: forward/brake
+
+Modes 2 and 3 are proportional brake modes. They are unavailable when active drag brake is enabled.
 
 #### `throt_set: 0`
 
@@ -89,11 +100,11 @@ set throt_set 10
 
 #### `throt_cal: 1`
 
-Automatic throttle calibration for standard servo PWM frequencies, e.g. 50Hz, 100Hz, 125Hz, 200Hz, 250Hz, 333Hz:
+Automatic throttle calibration:
 - `0`: off
 - `1`: on
 
-This mode works by aligning the internal clock with servo PWM period that is a multiple of 1000µs, i.e. for servo PWM frequency F=1000/n where n=3..20. It must be disabled should a non-standard servo PWM signal be used.
+This mode works by aligning the internal clock with servo PWM period. The following standard servo PWM frequencies are supported: 50Hz, 100Hz, 125Hz, 200Hz, 250Hz, 333Hz, 500Hz.
 
 #### `throt_min: 1000`
 
@@ -135,57 +146,22 @@ Analog mode:
 Serial mode:
 
 * Available on ESCs with PA2 input pin.
-* 460800 baud, 8 data bits, no parity, 1 stop bit.
-* Update rate is 40Hz or higher.
-* Inbound frame format:
-	- Byte0: descriptor
-		- Low nibble: value type
-			- `0x0`: none
-			- `0x1`: throttle [-2000..2000]
-			- `0x2`: reversed motor direction [0..1]
-			- `0x3`: drag brake amount [0..100]
-			- `0x4`: LED on/off bits [0..15]
-		- High nibble: request type
-			- `0x0`: none
-			- `0x8`: combined telemetry
-			- `0x9`: electrical revolution time (µs)
-			- `0xA`: temperature (˚C)
-			- `0xB`: voltage (V/100)
-			- `0xC`: current (A/100)
-			- `0xD`: consumption (mAh)
-	- Byte1: value (low byte)
-	- Byte2: value (high byte)
-	- Byte3: CRC8 (byte0..byte2)
-* Outbound frame format:
-	- Combined telemetry (`0x8`):
-		- Byte0: temperature
-		- Byte1: voltage (low byte)
-		- Byte2: voltage (high byte)
-		- Byte3: current (low byte)
-		- Byte4: current (high byte)
-		- Byte5: consumption (low byte)
-		- Byte6: consumption (high byte)
-		- Byte7: electrical revolution time (low byte)
-		- Byte8: electrical revolution time (high byte)
-		- Byte9: CRC8 (byte0..byte8)
-	- Individual telemetry values (`0x9`..`0xD`):
-		- Byte0: value (low byte)
-		- Byte1: value (high byte)
-		- Byte2: CRC8 (byte0..byte1)
+* See [Serial Protocol](SerialProtocol) for more information.
 
-SBUS/SBUS2 is uninverted on AT32F421 MCU. To enable SBUS2 telemetry, `telem_mode` must be set to 0 (KISS), and a non-zero physical ID must be assigned using `telem_phid` to determine telemetry slot range:
+SBUS/SBUS2 is uninverted on AT32F421 MCU. To enable SBUS2 telemetry, `telem_mode` must be set to 0 (KISS), and a non-zero physical ID must be assigned using `telem_phid` to define telemetry slot range:
 
 | ID | Slots  |
 |:--:|:------:|
-|  1 |  3..7  |
-|  2 | 11..15 |
-|  3 | 19..23 |
-|  4 | 27..31 |
+|  1 |  2..7  |
+|  2 | 10..15 |
+|  3 | 18..23 |
+|  4 | 26..31 |
 
-Three sensors are exposed on the bus by the firmware (ID=1 as an example):
-1) SBS-01T - slot 3 (temperature)
-2) SBS-01R - slot 4 (RPM)
-3) SBS-01C - slot 5 (current), slot 6 (voltage), slot 7 (consumption)
+Four sensors are exposed on the bus by the firmware (ID=1 as an example):
+1) SBS-01T - slot 2 (ESC temperature)
+2) SBS-01T - slot 3 (motor temperature)
+3) SBS-01C - slot 4 (current), slot 5 (voltage), slot 6 (consumption)
+4) SBS-01R - slot 7 (RPM)
 
 #### `input_chid: 0`
 
@@ -206,7 +182,7 @@ S.Port is uninverted on AT32F421 MCU.
 
 #### `telem_phid: 0`
 
-Telemetry physical ID [0 - off, 1..3 - iBUS, 1..28 - S.Port, 1..4 - SBUS2].
+Telemetry physical ID [0 - off, 1..2 - iBUS, 1..28 - S.Port, 1..4 - SBUS2].
 
 #### `telem_poles: 14`
 
@@ -214,11 +190,20 @@ Number of motor poles for RPM telemetry [2..100].
 
 #### `prot_stall: 0`
 
-Stall protection (ERPM) [0 - off, 1800..3200]. If enabled, up to 8% power boost is applied to prevent the motor from slowing down below the threshold. This value also overrides the default maximum RPM in sine startup mode (2300 ERPM).
+Stall protection (ERPM) [0 - off, 1500..3500]. If enabled, up to 8% power boost is applied to prevent the motor from slowing down below the threshold. This value also overrides the default maximum RPM in sine startup mode (2300 ERPM).
 
 #### `prot_temp: 0`
 
-Temperature threshold (˚C) [0 - off, 60..140]. If enabled, maximum power is reduced when the MCU becomes hotter than this temperature. The maximum power reduction is 75% (50% during sine startup) at 15˚C above the theshold.
+Temperature threshold (˚C) [0 - off, 60..140]. If enabled, maximum power is reduced when temperature is above this value. The maximum power reduction is 75% for trap mode, 50% for sine startup and 60% for active drag brake at 15˚C above the theshold.
+
+#### `prot_sens: 0`
+
+Temperature sensor:
+- `0`: ESC
+- `1`: motor
+- `2`: both
+
+This setting selects temperature source for `prot_temp`.
 
 #### `prot_volt: 0`
 
@@ -226,11 +211,11 @@ Low voltage cutoff per battery cell (V/10) [0 - off, 28..38].
 
 #### `prot_cells: 0`
 
-Number of battery cells [0 - auto, 1..16].
+Number of battery cells [0 - auto, 1..24].
 
 #### `prot_curr: 0`
 
-Maximum current (A) [0..255].
+Maximum current (A) [0..500].
 
 #### `music`
 
@@ -254,7 +239,7 @@ Beacon volume (%) [0..100].
 
 #### `bec: 0`
 
-BEC voltage control (if equipped):
+BEC voltage control:
 - `0`: 5.5V
 - `1`: 6.5V
 - `2`: 7.4V
