@@ -183,7 +183,7 @@ Set the current throttle position as `value` between -2000 (full reverse) and 20
 
 #### `beep`
 
-Enable audio feedback mode (communicate values using the number of beeps). This command also beeps the last value. In the following example, the last two commands beep the current timing value:
+Enable audio feedback mode (articulate values using the number of beeps). This command also beeps the last value. In the following example, the last two commands beep the current timing value:
 
 ```
 beep

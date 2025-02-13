@@ -94,7 +94,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 </tr>
 <tr><td valign="top">ESCAPE4</td>
 	<td>
-		ESCape32 55A<br>
+		ESCape32 Hybrid 60A<br>
 	</td>
 </tr>
 <tr><td rowspan="3" valign="top">PA6</td>
@@ -159,6 +159,15 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 	<td valign="top">PHOTONDRIVE1</td>
 	<td>
 		PhotonDrive ESC-A-150<br>
+		PhotonDrive ESC-R-150<br>
+	</td>
+</tr>
+<tr><td rowspan="1" valign="top">STM32L431</td>
+	<td rowspan="1" valign="top">PA2</td>
+	<td rowspan="1" valign="top">BOOT4_PA2</td>
+	<td valign="top">NEUTRON3</td>
+	<td>
+		NeutronRC X-CLASS 120A/140A Single<br>
 	</td>
 </tr>
 <tr><td rowspan="10" valign="top">AT32F421</td>

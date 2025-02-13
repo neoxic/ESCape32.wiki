@@ -74,12 +74,7 @@ Enable WS2812 RGB LED.
 
 #### `LED_STAT`
 
-Enable LED status indication. The following RGB status codes are used:
-- R: solid - temperature/voltage/current protection;
-- G: blinking slow/fast - forward/reverse, 1/2 duration - trap mode, 3/4 duration - sine startup mode;
-- B: blinking once/twice - passive/active drag brake;
-
-In case of fewer availabe LEDs, patterns are combined.
+Enable LED status indication.
 
 #### `TEMP_CHAN=X`
 
@@ -119,7 +114,7 @@ Enable 100% duty cycle driver support.
 
 #### `USE_HSE=X`
 
-Use external crystal oscillator running at `X` Mhz (STM32G431).
+Use external crystal oscillator running at `X` Mhz (STM32G071, STM32G431).
 
 #### `USE_PB1`
 

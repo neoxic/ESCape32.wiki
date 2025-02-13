@@ -176,7 +176,7 @@ Telemetry mode:
 - `3`: S.Port
 - `4`: CRSF
 
-In KISS auto and CRSF mode, telemetry data is sent every 32ms.
+In KISS auto and CRSF modes, telemetry data is sent every 32ms.
 
 S.Port is uninverted on AT32F421 MCU.
 
@@ -239,7 +239,7 @@ Beacon volume (%) [0..100].
 
 #### `bec: 0`
 
-BEC voltage control:
+BEC voltage:
 - `0`: 5.5V
 - `1`: 6.5V
 - `2`: 7.4V
@@ -248,3 +248,10 @@ BEC voltage control:
 #### `led: 0`
 
 LED on/off bits [0..15].
+
+When LED status indication is enabled and `led=0`, the following RGB status codes are reported:
+- R: solid - temperature/voltage/current protection;
+- G: blinking slow/fast - forward/reverse, 1/2 duration - trap mode, 3/4 duration - sine startup mode;
+- B: blinking once/twice - passive/active drag brake;
+
+In case of fewer availabe LEDs, patterns are combined.

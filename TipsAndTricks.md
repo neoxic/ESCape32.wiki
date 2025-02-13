@@ -41,7 +41,7 @@ Migrating from AM32
 	+ [INSTALL_BOOT2_PB4-rev3.bin](files/INSTALL_BOOT2_PB4-rev3.bin)
 	+ [INSTALL_BOOT3_PA2-rev3.bin](files/INSTALL_BOOT3_PA2-rev3.bin)
 	+ [INSTALL_BOOT4_PA2-rev3.bin](files/INSTALL_BOOT4_PA2-rev3.bin)
-* Disconnect the signal line and power cycle the ESC. __(IMPORTANT!!!)__
+* Disconnect the USB adapter and power cycle the ESC. __(IMPORTANT!!!)__
 * Proceed to firmware update.
 
 _Note: This method will not work on some MCUs with read-out protection enabled._
