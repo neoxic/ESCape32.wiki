@@ -3,7 +3,7 @@ _This page corresponds to the latest firmware revision. Previous versions can be
 ESCape32 Wi-Fi Link
 -------------------
 
-The most convenient and hassle-free way to configure the firmware is to use an ESCape32 Wi-Fi Link board. Ubiquitous and cheap _C3 Super Mini_ and _S2 Mini_ boards are available on AliExpress and Amazon. Please see the [Wi-Fi Link](WiFiLink) page for more information.
+The most convenient and hassle-free way to configure the firmware is using an ESCape32 Wi-Fi Link board. Ubiquitous and cheap _C3 Super Mini_ and _S2 Mini_ boards are available on AliExpress and Amazon. Please see the [Wi-Fi Link](WiFiLink) page for more information.
 
 
 DSHOT programming
@@ -67,7 +67,7 @@ __Commands 43__ (select duty cycle slew rate) selects the next value from [1..10
 CLI (command line interface)
 ----------------------------
 
-The firmware features a UNIX-style console (no echo, LF as EOL) on the signal line at 38400 baud 8N1 using a USB-TTL adapter. To enter CLI mode, the signal line must be held high for more than a second on startup. Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one-wire __two-way__ connection with the ESC:
+The firmware features a UNIX-style console (no echo, LF as EOL) on the signal line at 38400 baud 8N1. To enter CLI mode, the signal line must be held high for 2 seconds on startup. Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on a USB-TTL adapter into one-wire __two-way__ connection with the ESC:
 
 ![](images/onewire.png)
 

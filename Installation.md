@@ -1,15 +1,15 @@
 General steps
 -------------
 
-* See [Targets](Targets) to determine the target names for your ESC and download the latest release [here](https://github.com/neoxic/ESCape32/releases).
-* If installing on a blank ESC, flash the bootloader using a debugger/programmer or via DFU mode.
-* Flash the firmware with [ESCape32 Update Utility](https://github.com/neoxic/ESCape32-Tools/releases) using a USB-TTL adapter or Betaflight passthrough.
-* See [Configuration](Configuration) on how to change configuration settings.
+1. See [Targets](Targets) to find the target names for your ESC and download the latest release [here](https://github.com/neoxic/ESCape32/releases).
+2. If installing on a blank ESC, flash the bootloader using a debugger/programmer or via DFU mode.
+3. Flash the firmware using [ESCape32 Update Utility](https://github.com/neoxic/ESCape32-Tools/releases) via a USB-TTL adapter or Betaflight passthrough.
+4. See [Configuration](Configuration) for details on configuration settings.
 
 ___Tips:___
 
-1. For AM32 ESCs, it is possible to install the bootloader via regular firmware update. Click [here](TipsAndTricks#migrating-from-am32) for details.
-2. [ESCape32 Wi-Fi Link](WiFiLink) can be used instead of a USB-TTL adapter for flashing the firmware.
+* For AM32 ESCs, it is possible to install the bootloader via regular firmware update. Click [here](TipsAndTricks#migrating-from-am32) for details.
+* [ESCape32 Wi-Fi Link](WiFiLink) can be used instead of a USB-TTL adapter for flashing the firmware.
 
 
 Step-by-step tutorial
@@ -60,11 +60,11 @@ Power cycle the ESC and check voltage on the signal line. It should read around 
 
 ### Step 5
 
-Plug in the USB-TTL adapter and determine its COM port number:
+Plug in the USB-TTL adapter and find its COM port number:
 
 ![](images/step4.jpg)
 
-Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter into one-wire __two-way__ connection with the ESC:
+Although not strictly required (see below), the following simple circuit is needed to convert two RX/TX pins on the USB-TTL adapter to one-wire __two-way__ connection with the ESC:
 
 ![](images/onewire.png)
 

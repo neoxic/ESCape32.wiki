@@ -11,5 +11,4 @@ Sequre _(donations, hardware)_<br>
 Brennan Gerjarusak _(testing, hardware)_<br>
 GEPRC _(hardware)_<br>
 LYI _(hardware)_<br>
-Injora _(hardware)_<br>
-HiPer/IERC _(testing, hardware)_<br>
+HiPer/IERC _(testing, hardware, donations)_<br>

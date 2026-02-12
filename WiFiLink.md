@@ -4,7 +4,7 @@ Overview
 [ESCape32 Wi-Fi Link](https://github.com/neoxic/ESCape32-WiFi-Link) is an ESP32-based embedded configurator for the ESCape32 firmware that works over Wi-Fi. It acts as a Wi-Fi access point named *ESCape32-WiFi-Link* that an external device connects to. A configuration window pops up automatically, but in case it doesn't or is limited in functionality, simply navigate to `escape32.local` or `192.168.4.1` in the web browser once Wi-Fi connection has been established. The main highlights are:
 
 * Real time configuration and firmware updates.
-* RTTTL music is transparently converted into the internal format.
+* RTTTL music is transparently converted to the native format.
 * Any device with Wi-Fi and a web browser can be used (only one device can be connected at one time).
 
 Screenshots
@@ -15,8 +15,8 @@ Screenshots
 Installation
 ------------
 
-* Download the latest pre-built combined image [here](https://github.com/neoxic/ESCape32-WiFi-Link/releases).
-* Flash the image at offset 0x0 using the [ESP Flash Tool](https://www.espressif.com/en/support/download/other-tools) or any DFU utility, e.g. dfu-util.
+1. Download the latest pre-built combined image [here](https://github.com/neoxic/ESCape32-WiFi-Link/releases).
+2. Flash the image at offset 0x0 using the [ESP Flash Tool](https://www.espressif.com/en/support/download/other-tools) or any DFU utility, e.g. dfu-util.
 
 ESP Flash Tool step-by-step instructions:
 

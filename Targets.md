@@ -9,17 +9,12 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><th>Bootloader</th>
 	<th>Firmware</th>
 </tr>
-<tr><td rowspan="11" valign="top">STM32F051</td>
-	<td rowspan="7" valign="top">PA2</td>
-	<td rowspan="7" valign="top">BOOT1_PA2</td>
+<tr><td rowspan="10" valign="top">STM32F051</td>
+	<td rowspan="6" valign="top">PA2</td>
+	<td rowspan="6" valign="top">BOOT1_PA2</td>
 	<td valign="top">AIRBOT2</td>
 	<td>
 		Airbot Wraith32 Mini 25A<br>
-	</td>
-</tr>
-<tr><td valign="top">DYS1</td>
-	<td>
-		DYS Aria 35A/70A<br>
 	</td>
 </tr>
 <tr><td valign="top">EMAX1</td>
@@ -30,7 +25,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 </tr>
 <tr><td valign="top">FLYCOLOR1</td>
 	<td>
-		Flycolor Francy 20A-50A<br>
+		Flycolor Francy<br>
 	</td>
 </tr>
 <tr><td valign="top">HGLRC1</td>
@@ -74,17 +69,19 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		Aikon AK32 35A<br>
 		GEPRC G50A 4-in-1<br>
 		FlightOne MegaBolt Extreme 50A 4-in-1<br>
+		RevvitRC 50A<br>
 		Skystars KM-55A<br>
 		Spedix GS 35A<br>
 		T-Motor F35A/F55A<br>
 	</td>
 </tr>
-<tr><td rowspan="12" valign="top">STM32G071</td>
-	<td rowspan="3" valign="top">PA2</td>
-	<td rowspan="3" valign="top">BOOT2_PA2</td>
+<tr><td rowspan="14" valign="top">STM32G071</td>
+	<td rowspan="4" valign="top">PA2</td>
+	<td rowspan="4" valign="top">BOOT2_PA2</td>
 	<td valign="top">ESCAPE1</td>
 	<td>
-		ESCape32 50A<br>
+		ESCape32 Axe 60A<br>
+		ESCape32 Hybrid 60A (black)<br>
 	</td>
 </tr>
 <tr><td valign="top">ESCAPE2</td>
@@ -94,7 +91,12 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 </tr>
 <tr><td valign="top">ESCAPE4</td>
 	<td>
-		ESCape32 Hybrid 60A<br>
+		ESCape32 Hybrid 60A (purple)<br>
+	</td>
+</tr>
+<tr><td valign="top">ESCAPE5</td>
+	<td>
+		ESCape32 Mini2 25A<br>
 	</td>
 </tr>
 <tr><td rowspan="3" valign="top">PA6</td>
@@ -116,12 +118,17 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		Zeez 55A 3030 V3 4-in-1<br>
 	</td>
 </tr>
-<tr><td rowspan="6" valign="top">PB4</td>
-	<td rowspan="6" valign="top">BOOT2_PB4</td>
+<tr><td rowspan="7" valign="top">PB4</td>
+	<td rowspan="7" valign="top">BOOT2_PB4</td>
 	<td valign="top">FLYCOLOR2</td>
 	<td>
-		Flycolor Francy 2 20A-50A<br>
-		Flycolor Raptor 5 20A-50A<br>
+		Flycolor Francy 2<br>
+		Flycolor Raptor 5<br>
+	</td>
+</tr>
+<tr><td valign="top">FLYCOLOR3</td>
+	<td>
+		Flycolor X-Cross HV3<br>
 	</td>
 </tr>
 <tr><td valign="top">IFLIGHT3</td>
@@ -149,6 +156,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 	<td>
 		Flycolor Trinx G20 60A 4-in-1<br>
 		NeutronRC 50A 4-in-1<br>
+		Sequre E70 4-in-1<br>
 		T-Motor F35A 4-in-1<br>
 		T-Motor Velox V2 45A 4-in-1<br>
 	</td>
@@ -158,8 +166,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 	<td rowspan="1" valign="top">BOOT4_PA2</td>
 	<td valign="top">PHOTONDRIVE1</td>
 	<td>
-		PhotonDrive ESC-A-150<br>
-		PhotonDrive ESC-R-150<br>
+			PhotonDrive ESC-R-150<br>
 	</td>
 </tr>
 <tr><td rowspan="1" valign="top">STM32L431</td>
@@ -170,9 +177,9 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		NeutronRC X-CLASS 120A/140A Single<br>
 	</td>
 </tr>
-<tr><td rowspan="10" valign="top">AT32F421</td>
-	<td rowspan="10" valign="top">PA2</td>
-	<td rowspan="9" valign="top">BOOT3_PA2</td>
+<tr><td rowspan="11" valign="top">AT32F421</td>
+	<td rowspan="11" valign="top">PA2</td>
+	<td rowspan="10" valign="top">BOOT3_PA2</td>
 	<td valign="top">AIRBOT1</td>
 	<td>
 		Airbot Wraith32 V2.2 35A<br>
@@ -182,6 +189,11 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><td valign="top">ESCAPE3</td>
 	<td>
 		ESCape32 Mini 25A<br>
+	</td>
+</tr>
+<tr><td valign="top">FREELYRC1</td>
+	<td>
+		FreelyRC F4 V2 35A/70A<br>
 	</td>
 </tr>
 <tr><td valign="top">GEPRC1</td>
@@ -200,11 +212,6 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		Hobbywing XRotor G2 45A/65A 4-in-1<br>
 	</td>
 </tr>
-<tr><td valign="top">INJORA1</td>
-	<td>
-		INJORA 10BL80<br>
-	</td>
-</tr>
 <tr><td valign="top">LYI1</td>
 	<td>
 		LYI32 Racing 60A 4-in-1<br>
@@ -218,6 +225,11 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><td valign="top">NEUTRON2 (!)</td>
 	<td>
 		NeutronRC AIO Mini 12A<br>
+	</td>
+</tr>
+<tr><td valign="top">ODDITYRC1</td>
+	<td>
+		OddityRC Vortex F65 (no telemetry pad)<br>
 	</td>
 </tr>
 <tr><td rowspan="1" valign="top">BOOT3_PA2_AF</td>

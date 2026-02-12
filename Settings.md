@@ -60,7 +60,7 @@ Maximum duty cycle during spin-up (%) [1..100]. Higher values give more power to
 
 #### `duty_ramp: 0`
 
-Maximum duty cycle ramp (kERPM) [0..100]. This value enables maximum power limit to linearly change from `duty_spup` (at zero RPM) to 100% (at `duty_ramp` kERPM) depending on RPM. It is most useful for taming a full throttle punch at lower RPM.
+Maximum duty cycle ramp (kERPM) [0..100]. This value enables maximum power limit to linearly change from `duty_spup` (at zero RPM) to 100% (at `duty_ramp` kERPM) depending on RPM. It is most useful for taming a full throttle punch and/or preventing desync due to oversaturation of the coils at lower RPM.
 
 #### `duty_rate: 30`
 
@@ -68,15 +68,16 @@ Duty cycle slew rate (0.1%/ms) [1..100]. This value controls the speed of power 
 
 #### `duty_drag: 0`
 
-Drag brake amount when the motor is stopped (%) [0..100]. This value is also a starting brake amount in proportional brake mode.
+Drag brake power (%) [0..100]. This value is also the minimum brake power in proportional brake mode (see `throt_mode`).
 
 #### `duty_lock: 0`
 
-Active drag brake:
+Active brake:
 - `0`: off
-- `1`: on
+- `1`: soft
+- `2`: hard
 
-Damped mode must be enabled before this setting can be activated. Active drag brake amount is defined by `duty_drag`. ___Use caution because high values may lead to overheating.___
+When set to _"off"_ (passive drag brake) or _"soft"_, brake is applied only when the motor is stationary. When set to _"hard"_, brake is applied immediately on zero throttle. Damped mode must be enabled before this setting can be activated. Active drag brake power is set using `duty_drag`. ___Use caution because high values may lead to overheating.___
 
 #### `throt_mode: 0`
 
@@ -86,11 +87,25 @@ Throttle mode:
 - `2`: forward/brake/reverse
 - `3`: forward/brake
 
-Modes 2 and 3 are proportional brake modes. They are unavailable when active drag brake is enabled.
+Modes 2 and 3 are proportional brake modes. They are unavailable when active drag brake is enabled (see `duty_lock`).
+
+#### `throt_rev: 0`
+
+Maximum reverse throttle:
+- `0`: 100%
+- `1`: 75%
+- `2`: 50%
+- `3`: 25%
+
+This setting is useful for transmitters with asymmetric forward/reverse throttle travel.
+
+#### `throt_brk: 100`
+
+Maximum brake power in proportional brake mode (%) [0..100]. See also `duty_drag`.
 
 #### `throt_set: 0`
 
-Preset throttle (%) [0..100]. This value also serves as power level at minimum throttle in analog mode. Arming must be disabled before a non-zero value can be set. For example:
+Preset throttle (%) [0..100]. This value also serves as minimum throttle in analog mode. Arming must be disabled before a non-zero value can be set. For example:
 
 ```
 set arm 0
@@ -104,7 +119,7 @@ Automatic throttle calibration:
 - `0`: off
 - `1`: on
 
-This mode works by aligning the internal clock with servo PWM period. The following standard servo PWM frequencies are supported: 50Hz, 100Hz, 125Hz, 200Hz, 250Hz, 333Hz, 500Hz.
+This mode works by aligning the internal clock with servo PWM period. The following standard servo PWM frequencies are supported: 50/100/125/200/250/333/500Hz, 11/22ms (Spektrum).
 
 #### `throt_min: 1000`
 
@@ -249,9 +264,9 @@ BEC voltage:
 
 LED on/off bits [0..15].
 
-When LED status indication is enabled and `led=0`, the following RGB status codes are reported:
+When LED status indication is enabled and `led` is 0, the following RGB status codes are reported:
 - R: solid - temperature/voltage/current protection;
-- G: blinking slow/fast - forward/reverse, 1/2 duration - trap mode, 3/4 duration - sine startup mode;
+- G: blinking slow/fast - forward/reverse, inversed/normal blinking - sine startup/trap mode;
 - B: blinking once/twice - passive/active drag brake;
 
 In case of fewer availabe LEDs, patterns are combined.

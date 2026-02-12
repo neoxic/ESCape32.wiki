@@ -38,7 +38,7 @@ Enable direct analog mode. Startup music, arming and digital input including CLI
 
 #### `ANALOG_CHAN=X`
 
-Override analog throttle ADC channel number.
+Override analog throttle ADC channel.
 
 #### `DEAD_TIME=X`
 
@@ -86,7 +86,7 @@ Override ESC temperature sensor function.
 
 #### `TEMP_SENS=X`
 
-Motor temperature sensor.
+Override motor temperature sensor function.
 
 #### `VOLT_MUL=X`
 
@@ -115,6 +115,10 @@ Enable 100% duty cycle driver support.
 #### `USE_HSE=X`
 
 Use external crystal oscillator running at `X` Mhz (STM32G071, STM32G431).
+
+#### `USE_XOR`
+
+Use internal Hall XOR signal (STM32G431Cx).
 
 #### `USE_PB1`
 

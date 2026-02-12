@@ -6,7 +6,7 @@
 			- `0x0`: none
 			- `0x1`: throttle [-2000..2000]
 			- `0x2`: reversed motor direction [0..1]
-			- `0x3`: drag brake amount [0..100]
+			- `0x3`: drag brake power [0..100]
 			- `0x4`: LED on/off bits [0..15]
 		- High nibble: request type
 			- `0x0`: none
