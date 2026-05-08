@@ -16,7 +16,8 @@ Installation
 ------------
 
 1. Download the latest pre-built combined image [here](https://github.com/neoxic/ESCape32-WiFi-Link/releases).
-2. Flash the image at offset 0x0 using the [ESP Flash Tool](https://www.espressif.com/en/support/download/other-tools) or any DFU utility, e.g. dfu-util.
+2. Connect the target board to a computer using a **USB data cable** (USB charging cable will not work).
+3. Flash the image at offset 0x0 using the [ESP Flash Tool](https://www.espressif.com/en/support/download/other-tools) or any DFU utility, e.g. dfu-util.
 
 ESP Flash Tool step-by-step instructions:
 
@@ -31,11 +32,6 @@ ESP Flash Tool step-by-step instructions:
 6) Click _Start_.
 
 	![](images/wifilink-update2.png)
-
-ESCape32 Wi-Fi Link board
--------------------------
-
-![](images/wifilink-board.jpg)
 
 C3 Super Mini board
 -------------------

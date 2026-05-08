@@ -5,7 +5,7 @@ Airbot _(hardware)_<br>
 NeutronRC _(hardware, testing)_<br>
 muddauber7 _(testing, hardware)_<br>
 Black Widow RC _(donations)_<br>
-Big Kid Tiny Truck RC _(donations)_<br>
+Big Kid Tiny Truck _(donations)_<br>
 Holmes Hobbies _(hardware)_<br>
 Sequre _(donations, hardware)_<br>
 Brennan Gerjarusak _(testing, hardware)_<br>

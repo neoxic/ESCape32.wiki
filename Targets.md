@@ -80,7 +80,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 	<td rowspan="4" valign="top">BOOT2_PA2</td>
 	<td valign="top">ESCAPE1</td>
 	<td>
-		ESCape32 Axe 60A<br>
+		ESCape32 Axen 60A<br>
 		ESCape32 Hybrid 60A (black)<br>
 	</td>
 </tr>
@@ -108,7 +108,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 </tr>
 <tr><td valign="top">IFLIGHT4</td>
 	<td>
-		Aikon AK32Pro 50A<br>
+		Aikon AK32Pro 50A 4-in-1<br>
 		iFlight BLITZ E55 55A 4-in-1 (G071xN)<br>
 	</td>
 </tr>
@@ -149,7 +149,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 </tr>
 <tr><td valign="top">SEQURE2</td>
 	<td>
-		Sequre SQESC 28120/12100/12200<br>
+		Sequre SQESC 28120/12100/12200/14200<br>
 	</td>
 </tr>
 <tr><td valign="top">TMOTOR4</td>
@@ -166,7 +166,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 	<td rowspan="1" valign="top">BOOT4_PA2</td>
 	<td valign="top">PHOTONDRIVE1</td>
 	<td>
-			PhotonDrive ESC-R-150<br>
+		PhotonDrive ESC-R-150<br>
 	</td>
 </tr>
 <tr><td rowspan="1" valign="top">STM32L431</td>
@@ -177,9 +177,9 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		NeutronRC X-CLASS 120A/140A Single<br>
 	</td>
 </tr>
-<tr><td rowspan="11" valign="top">AT32F421</td>
-	<td rowspan="11" valign="top">PA2</td>
-	<td rowspan="10" valign="top">BOOT3_PA2</td>
+<tr><td rowspan="12" valign="top">AT32F421</td>
+	<td rowspan="12" valign="top">PA2</td>
+	<td rowspan="11" valign="top">BOOT3_PA2</td>
 	<td valign="top">AIRBOT1</td>
 	<td>
 		Airbot Wraith32 V2.2 35A<br>
@@ -189,6 +189,13 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><td valign="top">ESCAPE3</td>
 	<td>
 		ESCape32 Mini 25A<br>
+	</td>
+</tr>
+<tr><td valign="top">FLYINGRC1</td>
+	<td>
+		BAYCKRC Swordfish 55A 4-in-1<br>
+		FlyingRC Mini 40A<br>
+		MicoAir 743 AIO 35A/45A<br>
 	</td>
 </tr>
 <tr><td valign="top">FREELYRC1</td>
@@ -219,6 +226,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 </tr>
 <tr><td valign="top">NEUTRON1</td>
 	<td>
+		Aikon AK32 F4 55A 4-in-1<br>
 		NeutronRC 45A 4-in-1<br>
 	</td>
 </tr>
@@ -232,7 +240,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		OddityRC Vortex F65 (no telemetry pad)<br>
 	</td>
 </tr>
-<tr><td rowspan="1" valign="top">BOOT3_PA2_AF</td>
+<tr><td rowspan="1" valign="top">BOOT3_PA2_FE</td>
 	<td valign="top">AART1</td>
 	<td>
 		AART Remora1 eCom<br>

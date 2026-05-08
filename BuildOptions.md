@@ -12,7 +12,7 @@ PB4/PA2 pinout selection (STM32F051, STM32G071xB, GD32F350).
 
 PB4/PA6 pinout selection (STM32G071xN).
 
-#### `IO_AUX`
+#### `IO_RXTX`
 
 Enable two-wire communication via PA15:RX and PA2:TX when PA2 pinout is selected.
 
@@ -60,6 +60,14 @@ Telemetry sensor pin mapping.
 
 BEC voltage control pin mapping.
 
+#### `BEC_MIN=X`
+
+BEC voltage control minimum value (0).
+
+#### `BEC_MAX=X`
+
+BEC voltage control maximum value (`BEC_MIN` + 3).
+
 #### `LED_MAP=X`
 
 Analog LED pin mapping.
@@ -75,6 +83,10 @@ Enable WS2812 RGB LED.
 #### `LED_STAT`
 
 Enable LED status indication.
+
+#### `IO_AUX[=X]`
+
+Enable auxiliary servo PWM channel. `X` selects pin mapping if available.
 
 #### `TEMP_CHAN=X`
 

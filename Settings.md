@@ -24,7 +24,7 @@ Brushed mode:
 - `0`: off
 - `1`: on
 
-In this mode, the ESC can be used with brushed motors connected to phases A and B (or C and B). The following settings have no effect: `timing`, `sine_range`, `sine_power`, `freq_min`, `duty_spup`, `duty_ramp`, `duty_lock`, `prot_stall`.
+In this mode, the ESC can be used with brushed motors connected to phases A and B (or C and B). The following settings have no effect: `timing`, `sine_range`, `sine_power`, `freq_min`, `duty_spup`, `duty_ramp`, `duty_lock`, `throt_ztc`, `prot_stall`.
 
 #### `timing: 16`
 
@@ -72,7 +72,7 @@ Drag brake power (%) [0..100]. This value is also the minimum brake power in pro
 
 #### `duty_lock: 0`
 
-Active brake:
+Active drag brake:
 - `0`: off
 - `1`: soft
 - `2`: hard
@@ -113,6 +113,14 @@ set volume 0
 set throt_set 10
 ```
 
+#### `throt_ztc: 0`
+
+Zero-throttle coasting:
+- `0`: off
+- `1`: on
+
+This setting activates motor coasting on zero throttle (helicopter mode).
+
 #### `throt_cal: 1`
 
 Automatic throttle calibration:
@@ -127,7 +135,7 @@ Minimum throttle setpoint (µs).
 
 #### `throt_mid: 1500`
 
-Middle throttle setpoint (µs).
+Middle throttle setpoint (µs). This setting has no effect in unidirectional throttle mode.
 
 #### `throt_max: 2000`
 
@@ -178,9 +186,13 @@ Four sensors are exposed on the bus by the firmware (ID=1 as an example):
 3) SBS-01C - slot 4 (current), slot 5 (voltage), slot 6 (consumption)
 4) SBS-01R - slot 7 (RPM)
 
-#### `input_chid: 0`
+#### `input_ch1: 0`
 
-Serial channel ID [0 - off, 1..14 - iBUS, 1..16 - SBUS/SBUS2/CRSF].
+Throttle channel [0 - off, 1..14 - iBUS, 1..16 - SBUS/SBUS2/CRSF].
+
+#### `input_ch2: 0`
+
+Auxiliary channel [0 - off, 1..14 - iBUS, 1..16 - SBUS/SBUS2/CRSF]. This setting activates drag brake adjustment between zero and `duty_drag` with fixed endpoints of 1100µs and 1900µs.
 
 #### `telem_mode: 0`
 
@@ -226,11 +238,11 @@ Low voltage cutoff per battery cell (V/10) [0 - off, 28..38].
 
 #### `prot_cells: 0`
 
-Number of battery cells [0 - auto, 1..24].
+Number of battery cells [0 - auto, 1..24]. ___Do not use auto detection for 5S or higher!___
 
 #### `prot_curr: 0`
 
-Maximum current (A) [0..500].
+Maximum current (A) [0..999].
 
 #### `music`
 
@@ -259,6 +271,7 @@ BEC voltage:
 - `1`: 6.5V
 - `2`: 7.4V
 - `3`: 8.4V
+- `4`: 12V
 
 #### `led: 0`
 
