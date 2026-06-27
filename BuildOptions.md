@@ -102,7 +102,7 @@ Override motor temperature sensor function.
 
 #### `VOLT_MUL=X`
 
-Voltage sensor multiplier (%).
+Voltage sensor multiplier (1/10).
 
 #### `CURR_MUL=X`
 

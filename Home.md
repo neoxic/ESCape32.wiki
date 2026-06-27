@@ -20,6 +20,8 @@ https://discord.gg/aed6xdSM5Y
 Donations
 ---------
 
-ESCape32 is free for everyone to enjoy. If you would like to share some of the joy, please use the following link:
+ESCape32 is free for everyone to enjoy. If you would like to share some of the joy, please use the following account:
 
-https://wise.com/pay/me/arsenyv7
+Name: ESCAPE32 LTD\
+IBAN: LU244080000046138910\
+BIC: BCIRLULL

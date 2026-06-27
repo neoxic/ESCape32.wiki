@@ -32,7 +32,7 @@ Motor timing (15˚/16) [1..31].
 
 #### `sine_range: 0`
 
-Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode (crawler mode). Damped mode must be enabled before this setting can be activated. Stall protection can be used for seamless transition between sine startup and normal drive.
+Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode (crawler mode). Stall protection can be used for seamless transition between sine startup and normal drive.
 
 #### `sine_power: 8`
 
@@ -77,7 +77,7 @@ Active drag brake:
 - `1`: soft
 - `2`: hard
 
-When set to _"off"_ (passive drag brake) or _"soft"_, brake is applied only when the motor is stationary. When set to _"hard"_, brake is applied immediately on zero throttle. Damped mode must be enabled before this setting can be activated. Active drag brake power is set using `duty_drag`. ___Use caution because high values may lead to overheating.___
+When set to _"off"_ (passive drag brake) or _"soft"_, brake is applied only when the motor is stationary. When set to _"hard"_, brake is applied immediately on zero throttle. Active drag brake power is set using `duty_drag`. ___Use caution because high values may lead to overheating.___
 
 #### `throt_mode: 0`
 
@@ -155,9 +155,11 @@ Input mode:
 - `0`: servo/Oneshot125/DSHOT
 - `1`: analog
 - `2`: serial
-- `3`: iBUS
-- `4`: SBUS/SBUS2
-- `5`: CRSF
+- `3`: iBUS (FlySky)
+- `4`: SBUS/SBUS2 (FrSky/Futaba)
+- `5`: CRSF (TBS/ELRS)
+- `6`: EXBUS (Jeti)
+- `7`: HoTT (Graupner)
 
 Analog mode:
 
@@ -171,7 +173,7 @@ Serial mode:
 * Available on ESCs with PA2 input pin.
 * See [Serial Protocol](SerialProtocol) for more information.
 
-SBUS/SBUS2 is uninverted on AT32F421 MCU. To enable SBUS2 telemetry, `telem_mode` must be set to 0 (KISS), and a non-zero physical ID must be assigned using `telem_phid` to define telemetry slot range:
+SBUS/SBUS2 is uninverted on AT32F421 MCU. To enable SBUS2 telemetry, `telem_mode` must be set to 0 (KISS), and a non-zero physical ID must be assigned using `telem_phid` to select telemetry slot range:
 
 | ID | Slots  |
 |:--:|:------:|
@@ -188,20 +190,22 @@ Four sensors are exposed on the bus by the firmware (ID=1 as an example):
 
 #### `input_ch1: 0`
 
-Throttle channel [0 - off, 1..14 - iBUS, 1..16 - SBUS/SBUS2/CRSF].
+Throttle channel [0 - off, 1..32].
 
 #### `input_ch2: 0`
 
-Auxiliary channel [0 - off, 1..14 - iBUS, 1..16 - SBUS/SBUS2/CRSF]. This setting activates drag brake adjustment between zero and `duty_drag` with fixed endpoints of 1100µs and 1900µs.
+Auxiliary channel [0 - off, 1..32]. This setting activates drag brake adjustment between zero and `duty_drag` with fixed endpoints of 1100µs and 1900µs.
 
 #### `telem_mode: 0`
 
 Telemetry mode:
 - `0`: KISS
 - `1`: KISS auto
-- `2`: iBUS
-- `3`: S.Port
-- `4`: CRSF
+- `2`: iBUS (FlySky)
+- `3`: S.Port (FrSky)
+- `4`: CRSF (TBS/ELRS)
+- `5`: MSB (Multiplex)
+- `6`: HoTT (Graupner)
 
 In KISS auto and CRSF modes, telemetry data is sent every 32ms.
 
@@ -209,11 +213,19 @@ S.Port is uninverted on AT32F421 MCU.
 
 #### `telem_phid: 0`
 
-Telemetry physical ID [0 - off, 1..2 - iBUS, 1..28 - S.Port, 1..4 - SBUS2].
+Telemetry physical ID [0 - off, 1..2 - iBUS/MSB, 1..4 - SBUS2, 1..28 - S.Port].
 
 #### `telem_poles: 14`
 
 Number of motor poles for RPM telemetry [2..100].
+
+#### `telem_volt: 0`
+
+Voltage sensor calibration (~0.6%) [-80..160].
+
+#### `telem_curr: 0`
+
+Current sensor calibration (~0.5%) [-100..200].
 
 #### `prot_stall: 0`
 
@@ -243,6 +255,10 @@ Number of battery cells [0 - auto, 1..24]. ___Do not use auto detection for 5S o
 #### `prot_curr: 0`
 
 Maximum current (A) [0..999].
+
+#### `prot_park: 0`
+
+Parking speed [0..4]. If enabled, a parking routine kicks in after the motor has stopped. The `sine_power` setting is used to set parking power. Hardware support with a connected unidirectional Hall parking sensor is required for this feature to work.
 
 #### `music`
 

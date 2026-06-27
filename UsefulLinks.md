@@ -16,4 +16,8 @@
 	+ https://github.com/Hwurzburg/FrskyTelemetryScript/wiki/FrSky-SPort-protocol-specs
 * CRSF
 	+ https://github.com/crsf-wg/crsf/wiki
-	+ https://github.com/tbs-fpv/tbs-crsf-spec/blob/main/crsf.md#crsf-protocol
+	+ https://github.com/tbs-fpv/tbs-crsf-spec/blob/main/crsf.md
+* EXBUS
+	+ https://www.jetimodel.com/support/telemetry-protocol/ex-bus-communication-protocol.html
+* MSB
+	+ https://www.multiplex-rc.de/userdata/files/beschreibung-sensor-bus-v2.pdf

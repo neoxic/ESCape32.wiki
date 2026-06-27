@@ -17,7 +17,7 @@ Installation
 
 1. Download the latest pre-built combined image [here](https://github.com/neoxic/ESCape32-WiFi-Link/releases).
 2. Connect the target board to a computer using a **USB data cable** (USB charging cable will not work).
-3. Flash the image at offset 0x0 using the [ESP Flash Tool](https://www.espressif.com/en/support/download/other-tools) or any DFU utility, e.g. dfu-util.
+3. Flash the image at offset 0x0 using [ESP Flash Tool](https://www.espressif.com/en/support/download/other-tools) or [Adafruit WebSerial ESPTool](https://adafruit.github.io/Adafruit_WebSerial_ESPTool).
 
 ESP Flash Tool step-by-step instructions:
 
