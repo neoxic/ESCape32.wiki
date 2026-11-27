@@ -34,7 +34,7 @@ Migrating from AM32
 -------------------
 
 1. See [Targets](Targets) to find the target names for your ESC and download the latest firmware image [here](https://github.com/neoxic/ESCape32/releases).
-2. With the bootloader target name from the previous step, determine and flash the corresponding __bootloader installer__ from the list below using __AM32 ESC Config Tool__ or [ESC-Configurator](https://esc-configurator.com):
+2. With the bootloader target name from the previous step, determine and flash the corresponding __bootloader installer__ as regular firmware (not as bootloader!) from the list below using __AM32 ESC Config Tool 1.97__ or higher (!!!):
 	* [INSTALL_BOOT1_PA2-rev4.bin](files/INSTALL_BOOT1_PA2-rev4.bin)
 	* [INSTALL_BOOT1_PB4-rev4.bin](files/INSTALL_BOOT1_PB4-rev4.bin)
 	* [INSTALL_BOOT2_PA2-rev4.bin](files/INSTALL_BOOT2_PA2-rev4.bin)

@@ -130,8 +130,16 @@ Use external crystal oscillator running at `X` Mhz (STM32G071, STM32G431).
 
 #### `USE_XOR`
 
-Use internal Hall XOR signal (STM32G431Cx).
+Use internal Hall XOR signal (STM32G431).
 
-#### `USE_PB1`
+#### `USE_32PIN`
 
-PF0/PB1 pinout selection (STM32G431Cx).
+Use 32-pin package (STM32G071).
+
+#### `USE_48PIN`
+
+Use 48-pin package (STM32G431).
+
+#### `USE_SPIN32`
+
+Use STSPIN32 package (STSPIN32G4).

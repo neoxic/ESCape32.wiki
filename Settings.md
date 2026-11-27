@@ -24,6 +24,8 @@ Brushed mode:
 - `0`: off
 - `1`: on
 
+_Power cycle is required for changes to take effect._
+
 In this mode, the ESC can be used with brushed motors connected to phases A and B (or C and B). The following settings have no effect: `timing`, `sine_range`, `sine_power`, `freq_min`, `duty_spup`, `duty_ramp`, `duty_lock`, `throt_ztc`, `prot_stall`.
 
 #### `timing: 16`
@@ -32,7 +34,7 @@ Motor timing (15˚/16) [1..31].
 
 #### `sine_range: 0`
 
-Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode (crawler mode). Stall protection can be used for seamless transition between sine startup and normal drive.
+Sine startup range (%) [0 - off, 5..25]. This value sets the portion of throttle range dedicated to sine startup mode (crawler mode). Stall protection can be used for seamless transition between sine startup and trap mode (see `prot_stall`).
 
 #### `sine_power: 8`
 
@@ -40,15 +42,15 @@ Sine startup power (%) [1..15]. ___Use caution because high values may lead to o
 
 #### `freq_min: 24`
 
-Minimum PWM frequency (kHz) [16..48].
+Minimum PWM frequency (kHz) [16..48]. This setting has no effect in sine startup mode.
 
 #### `freq_max: 48`
 
-Maximum PWM frequency (kHz) [16..96]. Smooth transition from minimum to maximum PWM frequency happens across [30..60] kERPM range.
+Maximum PWM frequency (kHz) [16..96]. This setting has no effect in sine startup mode. Smooth transition from minimum to maximum PWM frequency happens across [30..60] kERPM range.
 
 #### `duty_min: 1`
 
-Minimum duty cycle (%) [1..100]. This value sets power level at minimum throttle.
+Minimum duty cycle (%) [1..100]. This value sets power level at minimum throttle (excluding sine startup range).
 
 #### `duty_max: 100`
 
@@ -161,6 +163,8 @@ Input mode:
 - `6`: EXBUS (Jeti)
 - `7`: HoTT (Graupner)
 
+_Power cycle is required for changes to take effect._
+
 Analog mode:
 
 * Available on ESCs with PA2/PA6 input pin.
@@ -173,7 +177,7 @@ Serial mode:
 * Available on ESCs with PA2 input pin.
 * See [Serial Protocol](SerialProtocol) for more information.
 
-SBUS/SBUS2 is uninverted on AT32F421 MCU. To enable SBUS2 telemetry, `telem_mode` must be set to 0 (KISS), and a non-zero physical ID must be assigned using `telem_phid` to select telemetry slot range:
+SBUS/SBUS2 is uninverted on AT32F421 MCU. To enable SBUS2 telemetry, `telem_mode` must be set to KISS, and an instance ID must be assigned using `telem_phid` to select telemetry slot range:
 
 | ID | Slots  |
 |:--:|:------:|
@@ -207,13 +211,15 @@ Telemetry mode:
 - `5`: MSB (Multiplex)
 - `6`: HoTT (Graupner)
 
+_Power cycle is required for changes to take effect._
+
 In KISS auto and CRSF modes, telemetry data is sent every 32ms.
 
 S.Port is uninverted on AT32F421 MCU.
 
 #### `telem_phid: 0`
 
-Telemetry physical ID [0 - off, 1..2 - iBUS/MSB, 1..4 - SBUS2, 1..28 - S.Port].
+Telemetry physical ID [0 - off, 1..2 - iBUS/MSB, 1..4 - SBUS2, 1..8 - CRSF, 1..28 - S.Port]. This value assigns a unique ID to each ESC on the bus to prevent conflicts. _Power cycle is required for changes to take effect._
 
 #### `telem_poles: 14`
 
@@ -288,6 +294,8 @@ BEC voltage:
 - `2`: 7.4V
 - `3`: 8.4V
 - `4`: 12V
+
+_Power cycle is required for changes to take effect._
 
 #### `led: 0`
 

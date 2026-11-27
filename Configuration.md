@@ -6,6 +6,12 @@ ESCape32 Wi-Fi Link
 The most convenient and hassle-free way to configure the firmware is using an ESCape32 Wi-Fi Link board. Ubiquitous and cheap _C3 Super Mini_ and _S2 Mini_ boards are available on AliExpress and Amazon. Please see the [Wi-Fi Link](WiFiLink) page for more information.
 
 
+CRSF programming
+----------------
+
+ELRS/TBS gear can access ESC settings directly over the CRSF protocol. Both `input_mode` (RX) and `telem_mode` (TX) must be set to CRSF in order to activate this feature. To prevent conflicts in multi-ESC setups, assign a unique ID to each instance via `telem_phid`. Quick demo: https://www.youtube.com/shorts/NleJ6skaH6g
+
+
 DSHOT programming
 -----------------
 

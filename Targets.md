@@ -1,5 +1,7 @@
 Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your ESC in the chart, please join our Discord server for thorough investigation into your ESC.
 
+PA2 input pin is required for serial input support (iBUS/SBUS/CRSF/etc). See [`input_mode`](Settings#input_mode-0) for more information.
+
 <table>
 <tr><th rowspan="2">MCU</th>
 	<th rowspan="2">Input<br>pin</th>
@@ -19,7 +21,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 </tr>
 <tr><td valign="top">EMAX1</td>
 	<td>
-		EMAX Formula 45A<br>
+		EMAX Formula 45A (no telemetry pad)<br>
 		NewBeeDrone Infinity305 45A 4-in-1<br>
 	</td>
 </tr>
@@ -75,9 +77,9 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		T-Motor F35A/F55A<br>
 	</td>
 </tr>
-<tr><td rowspan="14" valign="top">STM32G071</td>
-	<td rowspan="4" valign="top">PA2</td>
-	<td rowspan="4" valign="top">BOOT2_PA2</td>
+<tr><td rowspan="16" valign="top">STM32G071</td>
+	<td rowspan="5" valign="top">PA2</td>
+	<td rowspan="5" valign="top">BOOT2_PA2</td>
 	<td valign="top">ESCAPE1</td>
 	<td>
 		ESCape32 Axen 60A<br>
@@ -99,6 +101,11 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		ESCape32 Mini2 25A<br>
 	</td>
 </tr>
+<tr><td valign="top">VWING1</td>
+	<td>
+		VWING 60A<br>
+	</td>
+</tr>
 <tr><td rowspan="3" valign="top">PA6</td>
 	<td rowspan="3" valign="top">BOOT2_PA6</td>
 	<td valign="top">IFLIGHT2</td>
@@ -118,8 +125,8 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		Zeez 55A 3030 V3 4-in-1<br>
 	</td>
 </tr>
-<tr><td rowspan="7" valign="top">PB4</td>
-	<td rowspan="7" valign="top">BOOT2_PB4</td>
+<tr><td rowspan="8" valign="top">PB4</td>
+	<td rowspan="8" valign="top">BOOT2_PB4</td>
 	<td valign="top">FLYCOLOR2</td>
 	<td>
 		Flycolor Francy 2<br>
@@ -152,6 +159,11 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		Sequre SQESC 28120/12100/12200/14200<br>
 	</td>
 </tr>
+<tr><td valign="top">SEQURE3</td>
+	<td>
+		Sequre SQESC 20180<br>
+	</td>
+</tr>
 <tr><td valign="top">TMOTOR4</td>
 	<td>
 		Flycolor Trinx G20 60A 4-in-1<br>
@@ -177,9 +189,9 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 		NeutronRC X-CLASS 120A/140A Single<br>
 	</td>
 </tr>
-<tr><td rowspan="12" valign="top">AT32F421</td>
-	<td rowspan="12" valign="top">PA2</td>
-	<td rowspan="11" valign="top">BOOT3_PA2</td>
+<tr><td rowspan="14" valign="top">AT32F421</td>
+	<td rowspan="14" valign="top">PA2</td>
+	<td rowspan="13" valign="top">BOOT3_PA2</td>
 	<td valign="top">AIRBOT1</td>
 	<td>
 		Airbot Wraith32 V2.2 35A<br>
@@ -221,6 +233,7 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 </tr>
 <tr><td valign="top">LYI1</td>
 	<td>
+		KingModel 30A<br>
 		LYI32 Racing 60A 4-in-1<br>
 	</td>
 </tr>
@@ -238,6 +251,19 @@ Please note that most BlHeli_32/AM32 ESCs are supported. If you don't see your E
 <tr><td valign="top">ODDITYRC1</td>
 	<td>
 		OddityRC Vortex F65 (no telemetry pad)<br>
+	</td>
+</tr>
+<tr><td valign="top">WBP1</td>
+	<td>
+		WBP Atlas 16S80A G1/G2<br>
+		WBP Atlas 16S120A G1<br>
+	</td>
+</tr>
+<tr><td valign="top">WBP2</td>
+	<td>
+		WBP Atlas 16S160A G1/G2<br>
+		WBP Atlas 16S200A G1<br>
+		WBP Atlas 16S240A G1<br>
 	</td>
 </tr>
 <tr><td rowspan="1" valign="top">BOOT3_PA2_FE</td>

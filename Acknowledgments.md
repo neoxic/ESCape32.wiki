@@ -12,3 +12,5 @@ Brennan Gerjarusak _(testing, hardware)_<br>
 GEPRC _(hardware)_<br>
 LYI _(hardware)_<br>
 HiPer/IERC _(testing, hardware, donations)_<br>
+WBP _(donations, hardware)_<br>
+Elijah Horning _(supply management)_<br>

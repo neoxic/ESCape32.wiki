@@ -4,7 +4,7 @@ General steps
 1. See [Targets](Targets) to find the target names for your ESC and download the latest release [here](https://github.com/neoxic/ESCape32/releases).
 2. If installing on a blank ESC, flash the bootloader using a debugger/programmer or via DFU mode.
 3. Flash the firmware using [ESCape32 Update Utility](https://github.com/neoxic/ESCape32-Tools/releases) via a USB-TTL adapter or Betaflight passthrough.
-4. See [Configuration](Configuration) for details on configuration settings.
+4. See [Configuration](Configuration) for details on configuration options.
 
 ___Tips:___
 
